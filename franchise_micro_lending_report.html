@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国连锁加盟业态深度研究报告 · 微贷圈链专项版</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background, #f4f6fa);
+      color: var(--foreground, #0f172a);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout & Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 0 24px; }
+    }
+    .main-wrap {
+      padding-top: 20px;
+      padding-bottom: 32px;
+    }
+    .stack-lg > * + * { margin-top: 20px; }
+    .stack-md > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .hidden { display: none !important; }
+
+    /* Header & Sticky Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--card, #ffffff);
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .header-inner {
+      padding-top: 14px;
+      padding-bottom: 12px;
+    }
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .header-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .header-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .page-title {
+      margin: 6px 0 0 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--foreground, #0f172a);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border, #cbd5e1);
+      background-color: var(--background, #f8fafc);
+      color: var(--foreground, #1e293b);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background-color: var(--content, #eef2f7);
+    }
+    .btn-primary {
+      background-color: var(--primary, #2563eb);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #2563eb);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      background-color: var(--primary, #2563eb);
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border, #e2e8f0);
+      background-color: var(--background, #f8fafc);
+      color: var(--foreground, #334155);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      background-color: var(--content, #e2e8f0);
+    }
+    .tab-btn.active {
+      background-color: var(--primary, #2563eb);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #2563eb);
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .filter-pill {
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border, #cbd5e1);
+      background-color: var(--background, #f8fafc);
+      color: var(--foreground, #334155);
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover {
+      background-color: var(--content, #e2e8f0);
+    }
+    .filter-pill.active {
+      background-color: var(--primary, #2563eb);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #2563eb);
+    }
+
+    /* Search Input */
+    .search-input {
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      background-color: var(--background, #f8fafc);
+      border: 1px solid var(--border, #cbd5e1);
+      color: var(--foreground, #0f172a);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary, #2563eb);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+    @media (min-width: 768px) {
+      .search-input { width: 300px; }
+    }
+
+    /* Cards & Panels */
+    .card {
+      background-color: var(--card, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .sub-card {
+      background-color: var(--background, #f8fafc);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 768px) {
+      .card-header-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--foreground, #0f172a);
+    }
+    .section-sub {
+      margin: 3px 0 0 0;
+      font-size: 12px;
+      color: var(--muted-foreground, #64748b);
+    }
+
+    /* Grids */
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-5 { grid-template-columns: 1fr; }
+    @media (min-width: 640px) {
+      .grid-sm-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4-md { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-5 { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    /* Typography helpers */
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13px; }
+    .text-muted { color: var(--muted-foreground, #64748b); }
+    .text-primary { color: var(--primary, #2563eb); }
+    .text-success { color: var(--success, #16a34a); }
+    .text-warning { color: var(--warning, #d97706); }
+    .text-error { color: var(--error, #dc2626); }
+    .font-bold { font-weight: 700; }
+    .font-semi { font-weight: 600; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .nowrap { white-space: nowrap; }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .badge-p0 {
+      background-color: rgba(22, 163, 74, 0.13);
+      background-color: color-mix(in srgb, var(--success, #16a34a) 14%, transparent);
+      color: var(--success, #15803d);
+      border: 1px solid rgba(22, 163, 74, 0.35);
+    }
+    .badge-p1 {
+      background-color: rgba(37, 99, 235, 0.12);
+      background-color: color-mix(in srgb, var(--primary, #2563eb) 14%, transparent);
+      color: var(--primary, #1d4ed8);
+      border: 1px solid rgba(37, 99, 235, 0.32);
+    }
+    .badge-p2 {
+      background-color: rgba(217, 119, 6, 0.13);
+      background-color: color-mix(in srgb, var(--warning, #d97706) 14%, transparent);
+      color: var(--warning, #b45309);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    .badge-p3 {
+      background-color: rgba(220, 38, 38, 0.12);
+      background-color: color-mix(in srgb, var(--error, #dc2626) 14%, transparent);
+      color: var(--error, #b91c1c);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+    }
+    .badge-neutral {
+      background-color: rgba(100, 116, 139, 0.1);
+      color: var(--muted-foreground, #475569);
+      border: 1px solid var(--border, #cbd5e1);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .alert-info {
+      background-color: rgba(37, 99, 235, 0.06);
+      background-color: color-mix(in srgb, var(--primary, #2563eb) 8%, var(--card, #ffffff));
+      border-left: 3px solid var(--primary, #2563eb);
+    }
+    .alert-success {
+      background-color: rgba(22, 163, 74, 0.07);
+      background-color: color-mix(in srgb, var(--success, #16a34a) 9%, var(--card, #ffffff));
+      border-left: 3px solid var(--success, #16a34a);
+    }
+    .alert-warn {
+      background-color: rgba(217, 119, 6, 0.08);
+      background-color: color-mix(in srgb, var(--warning, #d97706) 10%, var(--card, #ffffff));
+      border-left: 3px solid var(--warning, #d97706);
+    }
+    .alert-danger {
+      background-color: rgba(220, 38, 38, 0.07);
+      background-color: color-mix(in srgb, var(--error, #dc2626) 9%, var(--card, #ffffff));
+      border-left: 3px solid var(--error, #dc2626);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--card-border, #e2e8f0);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12px;
+      min-width: 780px;
+    }
+    table.wide-table { min-width: 960px; }
+    thead tr {
+      background-color: var(--content, #f1f5f9);
+      border-bottom: 1px solid var(--border, #cbd5e1);
+      color: var(--muted-foreground, #475569);
+    }
+    th {
+      padding: 10px 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 12px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--card-border, #e2e8f0);
+      line-height: 1.55;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background-color: var(--content, #f8fafc); }
+
+    /* Bar chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 90px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    @media (max-width: 639px) {
+      .bar-row { grid-template-columns: 115px 1fr 78px; gap: 6px; }
+    }
+    .bar-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .bar-track {
+      height: 14px;
+      border-radius: 4px;
+      background-color: var(--content, #e2e8f0);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    /* Lifecycle Selector */
+    .stage-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #e2e8f0);
+      background-color: var(--background, #f8fafc);
+      color: var(--foreground, #0f172a);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      width: 100%;
+    }
+    .stage-btn:hover { background-color: var(--content, #eef2f7); }
+    .stage-btn.active {
+      border-color: var(--primary, #2563eb);
+      background-color: var(--content, #eff6ff);
+      box-shadow: 0 0 0 1px var(--primary, #2563eb);
+    }
+
+    /* Checklist */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background-color: var(--content, #e2e8f0);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary, #2563eb);
+      transition: width 0.2s ease;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border, #e2e8f0);
+      background-color: var(--background, #f8fafc);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 12px;
+    }
+    .check-item:hover { background-color: var(--content, #f1f5f9); }
+    .check-item.checked {
+      border-color: var(--success, #16a34a);
+      background-color: rgba(22, 163, 74, 0.06);
+    }
+    .check-item input[type="checkbox"] {
+      margin-top: 2px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary, #2563eb);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .line-through { text-decoration: line-through; opacity: 0.65; }
+
+    /* Lists */
+    ul.clean-list {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+    }
+    ul.clean-list li {
+      margin-bottom: 5px;
+      line-height: 1.55;
+    }
+
+    /* Flex utilities */
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .divider-top {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border, #e2e8f0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border, #e2e8f0);
+      padding: 16px 0 24px 0;
+      font-size: 12px;
+      color: var(--muted-foreground, #64748b);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; margin-bottom: 24px; }
+      .site-header { position: static; box-shadow: none; }
+      body { background: #ffffff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div>
+          <div class="header-tags">
+            <span class="badge badge-p1">微贷圈链专项</span>
+            <span class="badge badge-neutral">单户 ≤ 300万 · 擅长非标</span>
+            <span class="badge badge-neutral">立足上海 · 2026年底基准</span>
+            <span class="badge badge-p0">离线独立版 · 零依赖</span>
+          </div>
+          <h1 class="page-title">中国连锁加盟业态深度研究报告</h1>
+        </div>
+        <div class="header-actions no-print">
+          <button id="btn-print-all" class="btn" onclick="togglePrintAll()">展开全篇阅读</button>
+          <button class="btn btn-primary" onclick="window.print()">打印 / 存PDF</button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs no-print" id="nav-tabs">
+        <button data-tab="overview" class="tab-btn active">1. 执行摘要与模式</button>
+        <button data-tab="sectors" class="tab-btn">2. 行业连锁化率与分级</button>
+        <button data-tab="brands" class="tab-btn">3. 品牌库与2027抢跑</button>
+        <button data-tab="ecosystem" class="tab-btn">4. 生态合作与BD切入</button>
+        <button data-tab="policy" class="tab-btn">5. 政策红利(医保7号文)</button>
+        <button data-tab="risk" class="tab-btn">6. 协议条款与资金规律</button>
+        <button data-tab="playbook" class="tab-btn">7. 非标打法与上海90天</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap stack-lg">
+
+    <!-- ==================== TAB 1: OVERVIEW & FRANCHISE MODELS ==================== -->
+    <section id="tab-overview" class="tab-panel stack-lg">
+      <!-- KPI Strip -->
+      <div class="grid grid-4">
+        <div class="card">
+          <div class="text-xs text-muted">目标单户授信射程</div>
+          <div class="kpi-val text-primary">≤ 300万</div>
+          <div class="text-xs text-muted" style="margin-top:4px;">单店15–80万 / 多店扩店80–300万</div>
+        </div>
+        <div class="card">
+          <div class="text-xs text-muted">中国餐饮大盘连锁化率</div>
+          <div class="kpi-val">25.0%</div>
+          <div class="text-xs text-muted" style="margin-top:4px;">2025/26年稳升，饮品54%·药店56%</div>
+        </div>
+        <div class="card">
+          <div class="text-xs text-muted">P0 首选主攻赛道</div>
+          <div class="kpi-val text-success">3 大赛道</div>
+          <div class="text-xs text-muted" style="margin-top:4px;">便利店硬折扣 · 小吃快餐 · 汽后工场</div>
+        </div>
+        <div class="card">
+          <div class="text-xs text-muted">主力盈利客群仓位</div>
+          <div class="kpi-val">2–5店老商</div>
+          <div class="text-xs text-muted" style="margin-top:4px;">存量老商复购扩店 &amp; 翻牌并购</div>
+        </div>
+      </div>
+
+      <!-- Three Executive Takeaways -->
+      <div class="card stack-md">
+        <div class="flex-between">
+          <h2 class="section-title">执行摘要：三条最关键的先导实战结论</h2>
+          <span class="text-xs text-muted">为什么连锁加盟是 ≤300万 非标微贷的黄金富矿</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="callout alert-danger">
+            <div class="font-bold text-error" style="margin-bottom:4px;">1. 点名品牌排雷与纠偏</div>
+            <strong>金粒门</strong>目前坚持<strong>100%全直营、不开放加盟</strong>（凡招加盟均为山寨快招），需改做其上游供应商/工装冷链；<strong>几多全</strong>2026年12月刚在上海荟聚开400㎡首店，属大店重资产需防短保损耗；<strong>乐刻</strong>大受益于上海三限新规，收银透明极优；<strong>Ora Coffee</strong>由皮爷上海主体操盘，需“联营+上游圈链”双轨卡位。
+          </div>
+          <div class="callout alert-success">
+            <div class="font-bold text-success" style="margin-bottom:4px;">2. 医保7号文 = 药店结构性新机会</div>
+            2026年5月<strong>医保办发〔2026〕7号</strong>（个账白名单）叠加<strong>药品追溯码</strong>，斩断中小药店靠非药/保健品套刷维生的老路。这绝非全面利空，而是催生<strong>“单体被迫翻牌大连锁(30–80万)”</strong>、<strong>“大加盟商抄底并购(100–300万)”</strong>与<strong>“合规慢病统筹账期垫资”</strong>三大蓝海。
+          </div>
+          <div class="callout alert-info">
+            <div class="font-bold text-primary" style="margin-bottom:4px;">3. 选品牌不如“选阶段 + 选人”</div>
+            银行因新设主体无税票、多店分散、无抵押、筹建期缺流水难以切入；我方凭借非标交叉验真（订货单+POS+外卖实收+电费），重仓<strong>盈利老加盟商开2–5店(100–300万)</strong>与<strong>强管控品牌扩张</strong>，坚决拒掉纯小白借全款开网红首店。
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Franchise Models Table -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="section-title">中国七大常见加盟模式全景与微贷适配评估</h2>
+          <p class="section-sub">不同模式决定了总部的管控力、利润来源以及我方能否拿到真实风控抓手</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>加盟模式</th>
+                <th>核心运行特征</th>
+                <th>代表品牌</th>
+                <th>单店投入</th>
+                <th>微贷适配</th>
+                <th>风控抓手与隐患</th>
+              </tr>
+            </thead>
+            <tbody id="models-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SECTORS & CHAIN RATES ==================== -->
+    <section id="tab-sectors" class="tab-panel hidden stack-lg">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="section-title">微贷选赛道底层逻辑：连锁化率 S 曲线三分法</h2>
+          <p class="section-sub">连锁化率越高 ≠ 越适合微贷；所处生命周期决定了获客红利、银行内卷度与不良率</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="sub-card">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span class="text-xs font-bold text-primary">成熟整合期 (&gt; 50%)</span>
+              <span class="badge badge-p1">存量并购/多店</span>
+            </div>
+            <div class="text-xs text-muted">
+              <strong>代表</strong>：现制饮品(54%)、药店(56–57%)、量贩零食(90%+)、便利店。<br />
+              <strong>打法</strong>：数据最透明但新店红海内卷；不做小白新开荒，专打<strong>老商扩3–8店、单体翻牌、抄底并购</strong>。
+            </div>
+          </div>
+          <div class="sub-card">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span class="text-xs font-bold text-success">加速替代黄金期 (25%–45%)</span>
+              <span class="badge badge-p0">最肥增量主场</span>
+            </div>
+            <div class="text-xs text-muted">
+              <strong>代表</strong>：小吃快餐(29%)、汽后头部加盟(41%)、火锅(25.9%)、烘焙Top2、宠物(&gt;40%)、酒店(41.8%)。<br />
+              <strong>打法</strong>：品牌收编夫妻店加速，银行模型未铺开，<strong>30–300万非标扩店需求最旺盛</strong>。
+            </div>
+          </div>
+          <div class="sub-card">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span class="text-xs font-bold text-error">非标分散期 (&lt; 20%)</span>
+              <span class="badge badge-p3">避让/仅点状龙头</span>
+            </div>
+            <div class="text-xs text-muted">
+              <strong>代表</strong>：传统八大菜系正餐、传统美业/足浴、传统重资产健身、夫妻洗护。<br />
+              <strong>打法</strong>：原则避让；仅点状白名单切入用<strong>数字化/月付/无人化</strong>颠覆旧模式的龙头（乐刻、小铁）。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-md">
+        <div class="card-header card-header-row">
+          <div>
+            <h2 class="section-title">12 大细分行业连锁化率可视化与推荐优先级矩阵</h2>
+            <p class="section-sub">基于 2025–2026 年 CCFA、美团白皮书、药监局、饭店协会及罗兰贝格公开行业数据</p>
+          </div>
+          <div class="filter-row" id="sector-filters">
+            <button data-filter="ALL" class="filter-pill active">全部 (11组)</button>
+            <button data-filter="P0" class="filter-pill">P0 首选主攻</button>
+            <button data-filter="P1" class="filter-pill">P1 结构重仓</button>
+            <button data-filter="P2" class="filter-pill">P2 精选收口</button>
+            <button data-filter="P3" class="filter-pill">P3 原则避让</button>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div class="text-xs font-semi text-muted" style="margin-bottom:10px;">核心赛道连锁化率 / 加盟渗透率横向对比（%）</div>
+          <div id="chain-rate-bars" class="stack-sm"></div>
+        </div>
+
+        <div id="sector-cards" class="grid grid-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BRANDS & 2027 WATCHLIST ==================== -->
+    <section id="tab-brands" class="tab-panel hidden stack-lg">
+      <div class="card stack-md">
+        <div class="flex-between">
+          <h2 class="section-title">点名重点品牌深度研判（排雷与卡位结论）</h2>
+          <span class="text-xs text-muted">涵盖：几多全 · 金粒门 · 乐刻运动 · Ora Coffee（皮爷旗下）</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="sub-card stack-sm">
+            <div class="flex-between">
+              <div class="font-bold text-sm">几多全 <span class="text-xs text-muted" style="font-weight:400;">· 新鲜短保零食</span></div>
+              <span class="badge badge-p2">谨慎乐观 · 选老商</span>
+            </div>
+            <div class="text-xs text-muted">
+              2025年3月长沙创立（伍爱集团/黑色经典旗下），主打净配方短保零食。<strong>2026年12月5日在上海荟聚开出400㎡+蓝标首店</strong>，规划加密青浦万达茂/长宁来福士等；走“城市合伙人与加盟/直营”双轨。
+            </div>
+            <div class="callout alert-warn">
+              <strong>微贷打法（100–300万）</strong>：大店+冷链+上海商场高租金使单店投入达150–300万；不碰小白单店，优先切入有成熟盘子兜底的<strong>华东资深城市合伙人</strong>，同时观察荟聚首店6个月后常态复购与短保报损率。
+            </div>
+          </div>
+
+          <div class="sub-card stack-sm">
+            <div class="flex-between">
+              <div class="font-bold text-sm">金粒门 <span class="text-xs text-muted" style="font-weight:400;">· 现象级短保黑马</span></div>
+              <span class="badge badge-p3">全直营 · 重大排雷</span>
+            </div>
+            <div class="text-xs text-muted">
+              红杉中国/KK/不二资本投资（估值约30亿），2026年10月15日上海闵行万象城400㎡首店爆火。<strong>核心核实：目前坚持100%全直营，未开放任何外部加盟或城市合伙人！</strong>
+            </div>
+            <div class="callout alert-danger">
+              <strong>反欺诈与曲线打法</strong>：凡以“金粒门/金粒村加盟”名义申贷的<strong>100%为山寨快招骗局</strong>，直接进拦截库！若要切入生态，改做其<strong>常州华东基地及上海拓店的上游代工厂、工装总包与冷链服务商</strong>。
+            </div>
+          </div>
+
+          <div class="sub-card stack-sm">
+            <div class="flex-between">
+              <div class="font-bold text-sm">乐刻运动 <span class="text-xs text-muted" style="font-weight:400;">· 互联网月付健身</span></div>
+              <span class="badge badge-p0">A级强烈推荐</span>
+            </div>
+            <div class="text-xs text-muted">
+              上海密度极高，涵盖乐刻24H、FEELINGME私教馆、小瑜荚等；采用“数智中台+门店合伙人/带店翻牌/托管投资管理人”模式，单店200–400㎡投资约<strong>30–60万</strong>。
+            </div>
+            <div class="callout alert-success">
+              <strong>微贷打法（30–300万）</strong>：高度受益上海健身预付费“三限”新规，收银100%走乐刻APP月付系统极难造假。双线切入：单店/带店翻牌做<strong>20–50万</strong>，重点挖掘开第4–10家店的<strong>多店职业合伙人(100–300万)</strong>。
+            </div>
+          </div>
+
+          <div class="sub-card stack-sm">
+            <div class="flex-between">
+              <div class="font-bold text-sm">Ora Coffee <span class="text-xs text-muted" style="font-weight:400;">· 皮爷咖啡平价子牌</span></div>
+              <span class="badge badge-p1">2027前瞻 · 双轨卡位</span>
+            </div>
+            <div class="text-xs text-muted">
+              由<strong>皮氏咖啡（上海）有限公司</strong>操盘，主打28天新鲜烘焙、15–25元（卡包9.9元）轻量化快取店。目前公开层面仍以克制直营测试为主，尚未官宣全社会放开加盟。
+            </div>
+            <div class="callout alert-info">
+              <strong>2027双轨打法</strong>：提前拜访上海总部拓展/财务部。① 若2027开放区域联营，抢占首批<strong>单店25–50万 / 多店100–300万</strong>额度；② 若继续直营加密，直接切入其华东<strong>咖啡机/SI工装/冷链奶焙供应商</strong>。
+            </div>
+          </div>
+        </div>
+
+        <div class="callout alert-warn">
+          <strong>⚠️ 2027 动态观察预警（Tims 天好咖啡）：</strong> 虽总部在上海并曾开放“捷枫店/红枫店”加盟，但 2026 年底已宣布启动全面战略选项评估（可能涉及重组或业务出售）。对处于战略摇摆/收缩期品牌应动态调入谨慎观察池，严控新增授信。
+        </div>
+      </div>
+
+      <div class="card stack-md">
+        <div class="card-header card-header-row">
+          <div>
+            <h2 class="section-title">上海根基 &amp; 2027 扩张意向品牌全景检索库</h2>
+            <p class="section-sub">支持按地域、2027抢跑标签与关键词实时筛选适配 ≤300万 微贷的重点品牌</p>
+          </div>
+          <input id="brand-search" type="text" class="search-input" placeholder="搜索品牌、赛道或关键词（如：超盒算、途虎、海底捞）..." />
+        </div>
+
+        <div class="filter-row" id="brand-filters">
+          <button data-bfilter="ALL" class="filter-pill active">全部品牌</button>
+          <button data-bfilter="SH" class="filter-pill">★ 上海总部</button>
+          <button data-bfilter="2027" class="filter-pill">🚀 2027高扩张/新放开</button>
+          <button data-bfilter="BIG" class="filter-pill">💎 适合100–300万大额</button>
+          <button data-bfilter="LIGHT" class="filter-pill">⚡ 轻资产翻牌/店中店</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="wide-table">
+            <thead>
+              <tr>
+                <th>品牌与赛道</th>
+                <th>总部/拓展重点</th>
+                <th>加盟/扩张模式</th>
+                <th>单店投入</th>
+                <th>建议授信与切入客群</th>
+                <th>风控要点与2027亮点</th>
+              </tr>
+            </thead>
+            <tbody id="brands-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="font-size:14px; margin-bottom:12px;">如何提前 6 个月捕捉下一批“Ora / 超盒算NB”？—— 月度潜龙品牌 4 步情报雷达</h3>
+        <div class="grid grid-4">
+          <div class="sub-card">
+            <div class="font-bold text-xs text-primary" style="margin-bottom:4px;">01 盯上海标杆商场首店围挡</div>
+            <div class="text-xs text-muted">聚焦荟聚、闵行万象城、前滩太古里、静安大悦城、百联又一城排队首店，背后有红杉/产业资本加持者立刻建档追踪6个月常态坪效。</div>
+          </div>
+          <div class="sub-card">
+            <div class="font-bold text-xs text-primary" style="margin-bottom:4px;">02 盯直营大牌首份加盟招聘JD</div>
+            <div class="text-xs text-muted">监控直营餐饮/咖啡/烘焙一旦密集招聘“加盟拓展总监/特许法务/督导”，意味着3–6个月内必放开加盟，是最佳提前切入窗。</div>
+          </div>
+          <div class="sub-card">
+            <div class="font-bold text-xs text-primary" style="margin-bottom:4px;">03 盯巨头“轻店型/副牌”孵化</div>
+            <div class="text-xs text-muted">2027趋势是大牌推小副牌抢增量（Ora、超盒算NB、海底捞红石榴、罗森小站），自带母体供应链光环且投资正好压进20–150万。</div>
+          </div>
+          <div class="sub-card">
+            <div class="font-bold text-xs text-primary" style="margin-bottom:4px;">04 盯商务部新增特许备案公示</div>
+            <div class="text-xs text-muted">按月抓取上海及长三角新过审“两店一年”商务部特许经营备案的新消费品牌清单，一键过滤90%快招噪音。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ECOSYSTEM & BD ==================== -->
+    <section id="tab-ecosystem" class="tab-panel hidden stack-lg">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="section-title">加盟生态“卖水人”价值链与微贷截流地图</h2>
+          <p class="section-sub">谈成一家头部基础设施服务商，等于一次触达数百家品牌与数万家门店</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="sub-card">
+            <span class="badge badge-p2" style="margin-bottom:6px;">前置筹建（早2-3个月）</span>
+            <div class="font-bold text-sm" style="margin-bottom:4px;">选址 · 展会 · 工装设备</div>
+            <div class="text-xs text-muted">SFE上海加盟展、铺专家、SI指定装修总包、咖博士/海容冷链/舒华器械商</div>
+            <div class="divider-top text-xs"><strong>抓手</strong>：帮垫30–50%工程/设备尾款，受托支付直达防挪用</div>
+          </div>
+          <div class="sub-card">
+            <span class="badge badge-p1" style="margin-bottom:6px;">门店数字化中枢</span>
+            <div class="font-bold text-sm" style="margin-bottom:4px;">通用SaaS &amp; 垂直ERP</div>
+            <div class="text-xs text-muted">美团收银、客如云、哗啦啦、银豹、海鼎★；药店千方百剂/海典、汽修F6、三体云动</div>
+            <div class="divider-top text-xs"><strong>抓手</strong>：错位承接其线上模型拒掉的50–300万大额非标多店客户</div>
+          </div>
+          <div class="sub-card">
+            <span class="badge badge-p0" style="margin-bottom:6px;">上海本地最强突破口</span>
+            <div class="font-bold text-sm" style="margin-bottom:4px;">持牌支付与分账机构</div>
+            <div class="text-xs text-muted"><strong>富友★、收钱吧★、银联商务★、通联★、汇付★</strong>、拉卡拉、移卡</div>
+            <div class="divider-top text-xs"><strong>抓手</strong>：聚合全量流水白名单 + 央行合规分账实现按日/周自动划扣还款</div>
+          </div>
+          <div class="sub-card">
+            <span class="badge badge-p0" style="margin-bottom:6px;">最难造假的数据源</span>
+            <div class="font-bold text-sm" style="margin-bottom:4px;">B2B供应链与冷链物流</div>
+            <div class="text-xs text-muted">快驴、美菜、蜀海、华鼎冷链、九曳★；医药药师帮、国药★、上药★</div>
+            <div class="divider-top text-xs"><strong>抓手</strong>：高频采购单交叉验真，推定向采购白条解决淡旺季囤货</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed 18-Partner Table -->
+      <div class="card stack-md">
+        <div class="card-header card-header-row">
+          <div>
+            <h2 class="section-title">潜在生态合作方明细与 BD 切入方案表（18 类核心“卖水人”）</h2>
+            <p class="section-sub">逐家拆解其覆盖加盟客群、核心数据抓手、自身金融痛点缝隙、建议对接部门及谈判筹码</p>
+          </div>
+          <input id="eco-search" type="text" class="search-input" placeholder="搜索合作方、行业或切入点（如：美团、富友、药店、分账）..." />
+        </div>
+
+        <div class="filter-row" id="eco-filters">
+          <button data-efilter="ALL" class="filter-pill active">全部合作方 (18)</button>
+          <button data-efilter="SH" class="filter-pill">★ 上海总部优先</button>
+          <button data-efilter="PAY" class="filter-pill">支付分账机构</button>
+          <button data-efilter="SAAS" class="filter-pill">通用SaaS收银</button>
+          <button data-efilter="ERP" class="filter-pill">垂直行业ERP</button>
+          <button data-efilter="SCM" class="filter-pill">供应链与冷链</button>
+          <button data-efilter="PRE" class="filter-pill">设备/工装/选址展会</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="wide-table">
+            <thead>
+              <tr>
+                <th>潜在合作方与定位</th>
+                <th>覆盖赛道与加盟客群</th>
+                <th>掌握的核心数据 / 抓手</th>
+                <th>对方金融现状与切入缝隙</th>
+                <th>对接部门与合作/分润打法</th>
+                <th>BD优先级</th>
+              </tr>
+            </thead>
+            <tbody id="eco-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Why Franchisors Partner -->
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom:12px;">核心企业/品牌方为什么愿意推微贷？（BD 谈判四大痛点话术）</h2>
+        <div class="grid grid-2">
+          <div class="sub-card">
+            <div class="font-bold text-xs text-primary" style="margin-bottom:4px;">痛点 1：年度开店 KPI 完不成（把“意向”变“签约”）</div>
+            <div class="text-xs text-muted">优质老加盟商看中好铺位但资金压在老店货款里，差 50–150 万启动金，银行因无抵押/多主体不批导致点位流产；我方非标快批直接帮加盟部完成开店指标。</div>
+          </div>
+          <div class="sub-card">
+            <div class="font-bold text-xs text-primary" style="margin-bottom:4px;">痛点 2：老店形象老化、4.0 升级重装推不动</div>
+            <div class="text-xs text-muted">老商舍不得一次性掏几十万重装；我方提供“老店翻新升级贷”，总部仅需象征性贴息或物料返点即可撬动全国老店焕新。</div>
+          </div>
+          <div class="sub-card">
+            <div class="font-bold text-xs text-primary" style="margin-bottom:4px;">痛点 3：旺季囤货断流 &amp; 遏制加盟商私下“飞货”</div>
+            <div class="text-xs text-muted">给予合规订货门店“供应链定向采购贷”，资金直达总部货款户——既锁死加盟商必须从总部进货，又直接做大总部年度供应链 GMV。</div>
+          </div>
+          <div class="sub-card">
+            <div class="font-bold text-xs text-primary" style="margin-bottom:4px;">痛点 4：上海/一线商场“押三付一 + 进场费”太重</div>
+            <div class="text-xs text-muted">品牌急需在上海打标杆店但前期进场沉淀资金极重，我方用灵活宽限期产品补齐筹建期流动性缺口。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- L1 -> L4 Cooperation Ladder -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="section-title">与品牌总部的四级合作演进阶梯（L1 → L4）</h2>
+          <p class="section-sub">切忌初次拜访就要大牌签担保回购，应采取“小步快跑、数据换信任、信任换闭环”的渐进策略</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="sub-card">
+            <div class="text-xs font-bold text-muted">STAGE 1 · 破冰期 (1-3月)</div>
+            <div class="font-bold text-sm" style="margin:4px 0 6px;">L1 渠道浅联</div>
+            <div class="text-xs text-muted">招商会驻场宣讲、招商手册植码、支付/工装服务商联合导流；品牌方零成本零担责，快速跑通首期样本。</div>
+          </div>
+          <div class="sub-card">
+            <div class="text-xs font-bold text-primary">STAGE 2 · 成长期 (20-30户+)</div>
+            <div class="font-bold text-sm" style="margin:4px 0 6px;">L2 数据互信</div>
+            <div class="text-xs text-muted">授权查验意向借款人历史营收、订货频次、合规督导评分，共建品牌专属白名单模型，极速非标审批。</div>
+          </div>
+          <div class="sub-card">
+            <div class="text-xs font-bold text-success">STAGE 3 · 规模主力期</div>
+            <div class="font-bold text-sm" style="margin:4px 0 6px;">L3 资金与交易闭环</div>
+            <div class="text-xs text-muted">贷款受托支付直达品牌方/指定装修设备商；接入持牌分账自动归集划扣；三方协议锁定退还保证金回款户。</div>
+          </div>
+          <div class="sub-card">
+            <div class="text-xs font-bold text-warning">STAGE 4 · 标杆战略期</div>
+            <div class="font-bold text-sm" style="margin:4px 0 6px;">L4 风险共担与生态绑定</div>
+            <div class="text-xs text-muted">建立违约门店<strong>优先内部转店撮合机制</strong>（转让款优先还贷）、专用设备残值回购、或总部定向贴息扶持。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: POLICY & MEDICAL INSURANCE NO.7 ==================== -->
+    <section id="tab-policy" class="tab-panel hidden stack-lg">
+      <div class="card stack-md">
+        <div class="flex-between">
+          <div>
+            <span class="badge badge-p1" style="margin-bottom:6px;">核心政策专题</span>
+            <h2 class="section-title">“医保7号文”（医保办发〔2026〕7号）对药店的利好/利空与微贷新机会</h2>
+          </div>
+          <span class="text-xs text-muted">2026年5月印发 · 2027年1月全面落地白名单</span>
+        </div>
+
+        <div class="sub-card text-xs">
+          <strong>三大监管组合拳</strong>：① <strong>《医保办发〔2026〕7号》</strong>要求各省建立统一的“职工医保个人账户支付白名单制度”，彻底厘清“保基本、管治病、严禁跨界套刷”；② <strong>20位药品追溯码</strong>强制“见码必扫、扫码上传”，全链条打击回流药与空刷串换；③ <strong>门诊统筹与双通道处方外流</strong>叠加大力推进医保即时结算。
+        </div>
+
+        <div class="grid grid-2">
+          <div class="callout alert-danger">
+            <div class="font-bold text-sm text-error">直接利空（边缘单体店的短期剧痛）</div>
+            <ul class="clean-list">
+              <li><strong>全面封杀非药刷个账</strong>：带“蓝帽子”保健食品、化妆品、面膜、牙膏牙刷、隐形眼镜、按摩仪、米面油及调味品/马甲产品一律拦截，砍断灰色高毛利蓄水池。</li>
+              <li><strong>合规硬成本激增</strong>：电子处方对接、追溯码软硬件改造、专职执业药师常驻审方，中小单体店无力承担。</li>
+              <li><strong>飞检高压</strong>：触发空刷/串换预警即扣款停网、吊销定点甚至追刑责。</li>
+            </ul>
+          </div>
+          <div class="callout alert-success">
+            <div class="font-bold text-sm text-success">结构利好（合规大连锁的集中红利）</div>
+            <ul class="clean-list">
+              <li><strong>劣币出清</strong>：过去“把药店当杂货铺刷医保卡”的低效单体加速倒闭，客流向规范化大连锁集中。</li>
+              <li><strong>正门拓宽</strong>：明确保障治疗性处方药、中药饮片、合规医疗器械（血糖仪/血压计/康复辅具）及部分疫苗支付，门诊统筹承接医院慢病处方外流。</li>
+              <li><strong>数据空前透明</strong>：追溯码+电子处方+医保结算实现“三流合一”，成为极难造假的优质信贷数据底座。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="sub-card">
+            <span class="badge badge-p0" style="margin-bottom:6px;">机会一 · 30–80万</span>
+            <div class="font-bold text-sm" style="margin-bottom:4px;">单体药店“被迫翻牌加盟大连锁”升级贷</div>
+            <div class="text-xs text-muted">社区单体店独自扛不住7号文与追溯码成本，被迫带店翻牌加盟益丰/老百姓/大参林/国大。产生品牌费、SI重装、ERP扫码升级与首批合规药品铺货需求，有老客沉淀风险远低于新店。</div>
+          </div>
+          <div class="sub-card">
+            <span class="badge badge-p0" style="margin-bottom:6px;">机会二 · 100–300万</span>
+            <div class="font-bold text-sm" style="margin-bottom:4px;">头部连锁大加盟商“抄底并购整合贷”</div>
+            <div class="text-xs text-muted">2026–2027大批低效单体店低价转让（尤其带稀缺的上海医保定点资质与成熟点位）。银行通常不批门店转让/并购对价，恰好是我方 100–300万 非标微贷蓝海！</div>
+          </div>
+          <div class="sub-card">
+            <span class="badge badge-p1" style="margin-bottom:6px;">机会三 · 50–200万</span>
+            <div class="font-bold text-sm" style="margin-bottom:4px;">合规慢病/统筹药房“医保账期垫资”</div>
+            <div class="text-xs text-muted">非药现钱萎缩后，药店更依赖客单更高、毛利更薄的处方药与医保统筹结算，叠加清算审核期与上游商业公司短账期，结构性流动资金缺口扩大。</div>
+          </div>
+        </div>
+
+        <div class="callout alert-warn">
+          <strong>药店绝对禁区（一票否决）</strong>：① 严禁碰未挂靠大连锁、仍靠高价非药引流的边缘单体店；② 尽调必查近两年医保飞检/处罚记录与定点协议剩余期限；③ 并购贷严防高价接盘背负隐性医保追缴罚款的空壳店。
+        </div>
+      </div>
+
+      <div class="card stack-md">
+        <h2 class="section-title">上海健身预付费“三限”新规及其他细分行业监管红线</h2>
+        <div class="grid grid-4">
+          <div class="sub-card" style="text-align:center;">
+            <div class="text-xs text-muted">会籍类预付上限</div>
+            <div class="font-bold text-error" style="font-size:15px; margin-top:4px;">≤ 5000元 / 24月</div>
+          </div>
+          <div class="sub-card" style="text-align:center;">
+            <div class="text-xs text-muted">课时类预付上限</div>
+            <div class="font-bold text-error" style="font-size:15px; margin-top:4px;">≤ 20000元 / 60次</div>
+          </div>
+          <div class="sub-card" style="text-align:center;">
+            <div class="text-xs text-muted">储值类 &amp; 单人总额</div>
+            <div class="font-bold text-error" style="font-size:15px; margin-top:4px;">≤ 5千 / 总≤ 2万</div>
+          </div>
+          <div class="sub-card" style="text-align:center;">
+            <div class="text-xs text-muted">法定冷静期</div>
+            <div class="font-bold text-primary" style="font-size:15px; margin-top:4px;">7天无理由退费</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>行业/领域</th>
+                <th>核心法规与地方规定</th>
+                <th>监管红线</th>
+                <th>微贷风控实操指导</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semi">全加盟通用</td>
+                <td>《商业特许经营管理条例》</td>
+                <td>严格“两店一年”+ 商务部特许经营备案</td>
+                <td>反快招第一道法律门槛，未备案品牌原则不进总对总白名单。</td>
+              </tr>
+              <tr>
+                <td class="font-semi">健身/美业(上海)</td>
+                <td>上海健身预付费“三限”实施办法 + 单用途预付卡规定</td>
+                <td>严限大额年卡/私教包 + 资金存管/保函要求</td>
+                <td>传统大健身房/美容院为违约禁区；<strong>乐刻等月付制</strong>迎政策红利重点倾斜。</td>
+              </tr>
+              <tr>
+                <td class="font-semi">支付与分账</td>
+                <td>央行259号文(一机一码) + 严打“二清”</td>
+                <td>严禁无牌品牌总部私自归集营业款再二清</td>
+                <td>倒逼品牌接入富友/拉卡拉等持牌分账，极大利好我方合规切入流水与回款监控。</td>
+              </tr>
+              <tr>
+                <td class="font-semi">餐饮(上海刚性)</td>
+                <td>食品经营许可 + 油烟/排水/消防环评</td>
+                <td>上海住宅底商重油烟限制极严，环评不达标难发证</td>
+                <td>筹建期放款铁律：须待消防/环保/品牌选址工程部过审后再放装修设备款。</td>
+              </tr>
+              <tr>
+                <td class="font-semi">便利店/零售</td>
+                <td>烟草专卖零售许可证距离规定</td>
+                <td>中小学周边禁设、点位间距严控、不可随意过户</td>
+                <td>含烟草证门店日销常高出20%–35%，是全家/罗森授信测算核心加分项。</td>
+              </tr>
+              <tr>
+                <td class="font-semi">汽车后市场</td>
+                <td>机动车维修备案 + 危废(废机油/电瓶)处置合规</td>
+                <td>无危废协议或违建场地随时面临环保关停</td>
+                <td>重点核查工场店土地性质（防拆迁）、租约剩余年限及环保危废合同。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: CONTRACT TERMS, CHECKLIST & CASH FLOW ==================== -->
+    <section id="tab-risk" class="tab-panel hidden stack-lg">
+      <!-- Standard Agreement Clauses & Pricing -->
+      <div class="card stack-md">
+        <div class="flex-between">
+          <div>
+            <h2 class="section-title">加盟协议通常包含哪些核心条款？行业真实定价是怎么定的？</h2>
+            <p class="section-sub">掌握市场常规收费与条款基准，信审看合同 1 分钟就能判断是“正常连锁”还是“溢价割韭菜快招盘”</p>
+          </div>
+          <span class="badge badge-p1">10 大标准条款行情基准</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="wide-table">
+            <thead>
+              <tr>
+                <th>协议条款模块</th>
+                <th>行业常规怎么定（真实市场行情区间）</th>
+                <th>不同业态/模式典型例子</th>
+                <th>异常/快招预警线（微贷一眼辨真假）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semi nowrap">1. 品牌加盟费 / 授权费</td>
+                <td><strong>① 供应链型：0 – 3.8 万元</strong>（常按3年收）；<br /><strong>② 茶饮/咖啡：3万 – 10 万元</strong>（部分分期/返补）；<br /><strong>③ 便利店/汽后：5万 – 30 万元</strong>；<br /><strong>④ 区域总代：20万 – 100 万元+</strong>。</td>
+                <td class="text-muted">锅圈0加盟费；巴比/吉祥1.28–3.8万(3年)；沪上阿姨3–5万；霸王茶姬授权~6.98万+筹备5万；途虎10–30万。</td>
+                <td class="text-error">陌生网红小吃/奶茶一次性要 <strong>15–30万加盟费</strong> 且不可退，95% 是快招割韭菜。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">2. 履约保证金（押金）</td>
+                <td>常规 <strong>1万 – 15 万元</strong>（小吃茶饮多为 0.5–5万；便利店/汽后/药店多为 10–15万；区域总代 20–50万）。合同期满无违约无息退还。</td>
+                <td class="text-muted">紫燕/巴比1–3万；霸王茶姬2–5万；途虎/罗森约10–15万。</td>
+                <td class="text-warning">几乎所有合同都写总部可因“飞货/欠货款”优先扣罚甚至没收，切忌把保证金简单算作可自由变现资产。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">3. 管理费 / 流水或毛利抽成</td>
+                <td><strong>① 固定月/年费</strong>：1000–8000元/月 或 1–2万/年；<br /><strong>② 营业额(GMV)抽点</strong>：月实收流水的 <strong>2% – 6%</strong>；<br /><strong>③ 毛利/利润分成（托管）</strong>：按毛利或净利 <strong>10% – 40%+</strong>（总部出房租装修越多，抽成越高）。</td>
+                <td class="text-muted">霸王茶姬管理费~1.5万/年并向GMV分成演进；途虎管理费4000–8000元/月+利润抽成~10%；全家/罗森委托加盟总部抽毛利35%–50%。</td>
+                <td class="text-warning">部分品牌既收高额流水抽点(6%+)，原料供货又加价30%，双头抽血导致门店实测净利率&lt;5%，还款能力虚胖。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">4. 系统费与营销基金</td>
+                <td>POS/ERP年费 <strong>2000 – 10000 元/年</strong>（硬件另计1–3万）；全国品牌广告营销基金常按流水 <strong>1% – 2%</strong> 或固定 0.5–2万/年 摊派。</td>
+                <td class="text-muted">大型茶饮、便利店及药店ERP均为刚性年费+强制接入总部收银/巡店监控系统。</td>
+                <td class="text-muted">虽单笔不大，但叠加平台扣点会显著吃掉小店净利润，测算月度固定开支必须计入。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">5. 设计费与 SI 装修费</td>
+                <td>设计费 <strong>0.5万 – 3 万元</strong>；标准化装修按 <strong>1500 – 3500 元/㎡</strong> 测算（20㎡小店 4–7万；50㎡茶饮 8–20万；300–500㎡大店/硬折扣 40–100万+）。</td>
+                <td class="text-muted">强管控品牌通常规定必须用总部指定/白名单工装队施工，或经总部工程验收后才允许开业供货。</td>
+                <td class="text-error">快招盘常把常规1500元/㎡的装修虚报到 <strong>4000–5000元/㎡</strong> 强制打包拿高额回扣；放款须核对市场造价。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">6. 专用设备与首批铺货</td>
+                <td><strong>设备</strong>：小吃2–5万、茶咖8–18万、便利店/硬折扣10–40万（托管模式常由总部借/租）；<br /><strong>首批货款</strong>：餐饮茶饮2–8万、药店/便利店/零食6–25万、硬折扣大店30–60万。</td>
+                <td class="text-muted">霸王茶姬全套设备11–16万；沪上阿姨设备~10万；锅圈设备6万+首批货6–8万；药店首批合规药5–15万。</td>
+                <td class="text-warning">警惕“首批强制压货过多”（尤其短保效期原料），开业卖不掉直接报废导致现金流雪崩。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">7. 授权期限与续约条款</td>
+                <td>餐饮/茶饮/零食多签 <strong>3 年</strong>（少数1年或5年）；便利店/汽后/药店/酒店因回本慢多签 <strong>5 – 8 年</strong>。优质品牌续约免收或仅收30–50%续约费。</td>
+                <td class="text-muted">巴比/紫燕/吉祥多为3年一签；全家/罗森/途虎/酒店常见5–8年长约。</td>
+                <td class="text-error">严防<strong>贷款期限长于加盟合同或租约剩余期限</strong>；留意合同是否强迫每2–3年自费重装升级。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">8. 区域保护半径条款</td>
+                <td>常规约定直线或步行距离 <strong>300米 – 1000米</strong> 内不开同品牌新店；高密度一线核心商圈常缩至 200–300米 或“本商业体内独家”。</td>
+                <td class="text-muted">社区刚需小吃/药店保护相对清晰；部分万店级网红茶饮、量贩零食在密集商圈几乎无刚性距离保护。</td>
+                <td class="text-warning">留意尾部免责句：“特许人可根据人口密度评估加密”——等于形同虚设，授信须做 20–30% 营收稀释压测。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">9. 供应链排他与飞货罚则</td>
+                <td>核心原料、包材、底料 <strong>100% 强制从总部“先款后货”采购</strong>（仅允许绿叶菜等本地自采）。查出“飞货/飞粉”首次罚 <strong>2万–10万</strong>，二次直接解约。</td>
+                <td class="text-muted">几乎所有强供应链餐饮、茶饮、药店、零食协议中最严厉的违约条款。</td>
+                <td class="text-error">一旦被总部认定飞货断供，门店瞬间停摆；贷后比对采购量与POS流水即可提前捕捉违约前兆。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">10. 退出、转让与回购</td>
+                <td>提前单方闭店不退加盟费并扣保证金；允许经总部审核后转让给第三方或老加盟商，收 <strong>1万 – 5万元过户/培训费</strong>；少数托管品牌按折旧回购设备。</td>
+                <td class="text-muted">乐刻、途虎、全家/罗森及成熟餐饮体系内部存在活跃的“老加盟商接盘转店池”。</td>
+                <td class="text-success"><strong>重要风控加分项</strong>：允许合规转店且有内部接盘池的品牌，违约后不良资产回收率远高于普通小微。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive 10-Point Contract Checklist -->
+      <div class="card stack-md">
+        <div class="flex-between">
+          <div>
+            <h2 class="section-title">交互式《加盟协议必审十条红线》信审核验清单</h2>
+            <p class="section-sub">单户 50–300 万授信前，信审人员可逐条勾选《特许经营合同》原件完成核验</p>
+          </div>
+          <div class="header-actions">
+            <span id="checklist-progress" class="badge badge-p1 font-mono">已核验 0 / 10</span>
+            <button onclick="resetChecklist()" class="btn no-print">重置</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="checklist-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="contract-checklist" class="grid grid-2"></div>
+      </div>
+
+      <!-- Lifecycle Explorer + Settlement Channels -->
+      <div class="card stack-md">
+        <div>
+          <h2 class="section-title">加盟门店全生命周期资金交易规律（点击切换阶段）</h2>
+          <p class="section-sub">按筹建、爬坡、成熟、扩张四阶段精准匹配放款节奏与非标还款结构</p>
+        </div>
+        <div class="grid grid-4" id="lifecycle-tabs"></div>
+        <div id="lifecycle-detail" class="sub-card"></div>
+
+        <div>
+          <h3 class="section-title" style="font-size:14px; margin-bottom:10px;">五大资金清结算通道账期与尽调隐形坑点</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>资金通道</th>
+                  <th>清结算周期</th>
+                  <th>流转规律与非标尽调必查坑点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semi">线下POS聚合收单</td>
+                  <td class="font-mono text-success">D+0 / T+1</td>
+                  <td>现金流最健康；警惕个人微信/支付宝码分流隐匿流水，以及夜间异常整数大额套现刷单。</td>
+                </tr>
+                <tr>
+                  <td class="font-semi">外卖与团购核销</td>
+                  <td class="font-mono text-primary">T+1 至 T+7</td>
+                  <td><strong>最大陷阱：“GMV虚高 ≠ 实收净额”！</strong> 外卖综合扣点(佣金+配送+满减+推广通)常达18%–26%，尽调只认<strong>商家后台实际提现入账</strong>。</td>
+                </tr>
+                <tr>
+                  <td class="font-semi">品牌总部统收/分账</td>
+                  <td class="font-mono text-primary">按日/周/月</td>
+                  <td>先扣管理费/货款/代扣项再返净额；核查总部结算稳定性与加盟商在总部账上的“预付货款沉淀金”。</td>
+                </tr>
+                <tr>
+                  <td class="font-semi">药店医保统筹结算</td>
+                  <td class="font-mono text-warning">月结/审核滞后</td>
+                  <td>个账较快，统筹结算仍存在审核扣款与清算波动，与上游商业公司15–30天短账期形成周转缺口。</td>
+                </tr>
+                <tr>
+                  <td class="font-semi">上海商场统一收银</td>
+                  <td class="font-mono text-error">T+15 至 T+45</td>
+                  <td><strong>上海特色高危账期！</strong> 荟聚/万象城/百联等联营扣点次月返款，新店开业前1–2个月几乎无现金回流，极易在爬坡期憋死。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Early Warning Signals -->
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom:12px;">非标贷后最灵敏的五大“资金异动预警信号”</h2>
+        <div class="grid grid-5">
+          <div class="callout alert-danger">
+            <div class="font-bold text-error" style="margin-bottom:4px;">1. 采购-营收剪刀差</div>
+            POS流水稳但总部原料订货量连降&gt;25% → 疑似<strong>私下飞货或刷单造假</strong>，常为决裂闭店前兆。
+          </div>
+          <div class="callout alert-warn">
+            <div class="font-bold text-warning" style="margin-bottom:4px;">2. 多店拆东墙补西墙</div>
+            老店营业款不再沉淀，到账10分钟内即高频转出至个人户或民间拆借户填补亏损新店。
+          </div>
+          <div class="callout alert-warn">
+            <div class="font-bold text-warning" style="margin-bottom:4px;">3. 外卖推广费失控</div>
+            美团/抖音投流占比从常规3–5%飙升至&gt;12%，自然复购崩塌，实为赔本买流水续命。
+          </div>
+          <div class="callout alert-danger">
+            <div class="font-bold text-error" style="margin-bottom:4px;">4. 水电/物业/发薪滞后</div>
+            电费单骤降反映开机率下滑；一旦拖欠商场物业费或员工工资，违约窗口期常不足45天。
+          </div>
+          <div class="callout alert-info">
+            <div class="font-bold text-primary" style="margin-bottom:4px;">5. 品牌舆情与督导异动</div>
+            加盟商群集中维权、黑猫投诉激增或区域督导频换，须立即启动同品牌存量批量压降。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: PLAYBOOK & SHANGHAI 90 DAYS ==================== -->
+    <section id="tab-playbook" class="tab-panel hidden stack-lg">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="section-title">盲区排雷：5 分钟识破“快招割韭菜”与 AB 贷反欺诈模型</h2>
+          <p class="section-sub">凡命中任意 2 条高危特征，原则上直接列入黑名单一票否决</p>
+        </div>
+        <div class="grid grid-5">
+          <div class="sub-card">
+            <div class="font-bold text-xs text-error" style="margin-bottom:4px;">① 查特许备案</div>
+            <div class="text-xs text-muted">未满“两店一年”且在商务部无商业特许经营备案，直接剔除。</div>
+          </div>
+          <div class="sub-card">
+            <div class="font-bold text-xs text-error" style="margin-bottom:4px;">② 查真实闭店率</div>
+            <div class="text-xs text-muted">大众点评抽查12–18个月前开的30家店，若歇业率&gt;25%直接拉黑。</div>
+          </div>
+          <div class="sub-card">
+            <div class="font-bold text-xs text-error" style="margin-bottom:4px;">③ 查总部盈利结构</div>
+            <div class="text-xs text-muted">靠高额加盟费+溢价卖装修设备赚快钱的是快招；靠长期平价供货/抽点的是真连锁。</div>
+          </div>
+          <div class="sub-card">
+            <div class="font-bold text-xs text-error" style="margin-bottom:4px;">④ 查短视频投流密度</div>
+            <div class="text-xs text-muted">抖音/小红书铺天盖地打“0经验月入10万、保姆兜底”留资广告，95%为快招盘。</div>
+          </div>
+          <div class="sub-card">
+            <div class="font-bold text-xs text-error" style="margin-bottom:4px;">⑤ 查“零首付全额贷”</div>
+            <div class="text-xs text-muted">正规大牌严格验资；凡招商销售急着帮没钱小白凑全款贷款的，100%高危欺诈/AB贷。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="section-title">发挥“非标优势”的 A/B/C/D 客群分层与差异化产品设计</h2>
+          <p class="section-sub">通过“宽限期 + 淡旺季弹性还款 + 多主体穿透 + 受托支付”精准打穿银行做不了的痛点</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="sub-card stack-sm">
+            <div class="flex-between">
+              <span class="font-bold text-sm text-success">A 类 · 黄金主力仓（多店职业老加盟商）</span>
+              <span class="badge badge-p0 font-mono">100–300万</span>
+            </div>
+            <div class="text-xs text-muted"><strong>画像</strong>：白名单品牌已有 ≥2 家稳定盈利老店满1年，拟开第3–5店或抄底并购药店/门店。</div>
+            <div class="text-xs"><strong>非标设计</strong>：期限24–36个月；给予<strong>前2–3个月只还息不还本宽限期</strong>匹配新店装修爬坡；支持多主体合并穿透授信（要求老店月净利覆盖总月供≥1.5倍）。</div>
+          </div>
+          <div class="sub-card stack-sm">
+            <div class="flex-between">
+              <span class="font-bold text-sm text-primary">B 类 · 稳健增长仓（存量单店老加盟商）</span>
+              <span class="badge badge-p1 font-mono">50–150万</span>
+            </div>
+            <div class="text-xs text-muted"><strong>画像</strong>：单店稳定运营 ≥12个月、无飞货违约记录，拟开二店、老店翻新升级或旺季备货。</div>
+            <div class="text-xs"><strong>非标设计</strong>：<strong>阶梯还款 / 淡旺季弹性还款</strong>（锅圈/火锅冬季多还夏季少还；茶饮夏季多还冬季少还），极大降低现金流断链风险。</div>
+          </div>
+          <div class="sub-card stack-sm">
+            <div class="flex-between">
+              <span class="font-bold text-sm text-warning">C 类 · 精选孵化仓（强托管首店 / 老店长裂变）</span>
+              <span class="badge badge-p2 font-mono">20–60万</span>
+            </div>
+            <div class="text-xs text-muted"><strong>画像</strong>：乐刻/全家/罗森/途虎等强管控托管首店，或品牌体系内资深店长内部裂变创业。</div>
+            <div class="text-xs"><strong>非标设计</strong>：<strong>铁律核查自有资金实缴 ≥40%–50%</strong>且具备第二还款来源；贷款资金<strong>100%受托支付</strong>给品牌方或指定设备工装商。</div>
+          </div>
+          <div class="sub-card stack-sm">
+            <div class="flex-between">
+              <span class="font-bold text-sm text-error">D 类 · 坚决拒贷区（一票否决）</span>
+              <span class="badge badge-p3 font-mono">0 额度</span>
+            </div>
+            <div class="text-xs text-muted"><strong>画像</strong>：无行业经验纯小白借全款/多头网贷开网红首店、快招盘、传统大额预付健身美容、边缘单体药店。</div>
+            <div class="text-xs"><strong>原则</strong>：违约率极高且无任何有效缓释抓手，坚决不介入。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="section-title">立足上海 · 90 天圈链落地执行路线图</h2>
+          <p class="section-sub">充分利用上海“消费品牌总部 + 支付科技大本营 + 标杆商业体”三大地利快速起量</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="sub-card">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span class="font-bold text-sm text-primary">Day 1 – 30 · 生态卡位与建库</span>
+              <span class="badge badge-p1">破冰</span>
+            </div>
+            <ul class="clean-list text-xs text-muted">
+              <li>优先拜访上海本地支付/SaaS巨头（<strong>富友、收钱吧、银联商务、汇付、海鼎</strong>及美团收银华东区），建50–300万非标转介通道。</li>
+              <li>锁定首批10家上海总部主攻牌（巴比、紫燕、锅圈、全家/罗森、途虎、乐刻上海、霸王茶姬、超盒算NB、国大/益丰华东）。</li>
+              <li>对接SFE上海加盟展与3–5家连锁SI装修总包/冷链设备商，切入尾款受托支付。</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span class="font-bold text-sm text-success">Day 31 – 60 · 跑通标杆样本</span>
+              <span class="badge badge-p0">验证</span>
+            </div>
+            <ul class="clean-list text-xs text-muted">
+              <li>聚焦<strong>A类多店老商扩店(100–300万)</strong>与<strong>上海药店7号文翻牌/并购</strong>，优先落地10–20笔高质量标杆放款。</li>
+              <li>针对上海独有成本（商场联营T+30账期、押三付一、高转让费/人工），校准各赛道单店盈亏平衡测算模板。</li>
+              <li>同步推进皮氏(Ora Coffee)与几多全华东拓展线的早期接触建档。</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span class="font-bold text-sm text-warning">Day 61 – 90 · 反推总部升级L2/L3</span>
+              <span class="badge badge-p2">放量</span>
+            </div>
+            <ul class="clean-list text-xs text-muted">
+              <li>拿着前60天帮品牌老商成功开店的真实放款案例，反推品牌总部加盟部/财务部签<strong>L2数据核验</strong>与<strong>L3受托支付/分账/优先转店</strong>框架协议。</li>
+              <li>沉淀《单品牌尽调作业指导书》（一品牌一策），沿上海总部全国门店网络向苏浙皖及全国一二线城市复制。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container site-footer">
+    <div class="flex-between">
+      <span>中国连锁加盟业态深度研究报告（微贷圈链专项版 · ≤300万非标）</span>
+      <span>数据基准：2026年底最新行业白皮书与监管政策 · 100% 离线可用独立版</span>
+    </div>
+  </footer>
+
+  <script>
+    const fmt = (s) => String(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+    const franchiseModels = [
+      {
+        name: "1. 供应链绑定型",
+        feature: "低/0加盟费，总部靠持续平价供应核心原料/半成品盈利，利益深度绑定",
+        brands: "锅圈食汇、巴比馒头、紫燕百味鸡、蜜雪冰城",
+        capex: "15万–50万",
+        rating: "P0 极佳",
+        badge: "badge-p0",
+        risk: "订货量与营收高度线性相关，防造假极强；需防私下“飞货”及区域加密分流。"
+      },
+      {
+        name: "2. 强管控/托管联营型",
+        feature: "总部输出数智中台、代管排班或统一派单，资金多经总部系统归集分账",
+        brands: "乐刻运动、全家/罗森委托、途虎养车、霸王茶姬",
+        capex: "30万–100万",
+        rating: "P0 极佳",
+        badge: "badge-p0",
+        risk: "收银数据100%线上透明，易谈分账回款与转店兜底；需严核自有资金出资比例。"
+      },
+      {
+        name: "3. 轻加盟/翻牌/店中店",
+        feature: "针对存量门店(便利店/药店/私教馆)品牌改造、接入供应链与流量，轻资产扩店",
+        brands: "挪瓦店中店、罗森小站、药店翻牌、乐刻带店",
+        capex: "5万–35万",
+        rating: "P1 优良",
+        badge: "badge-p1",
+        risk: "已有现成场地与历史流水，非标可查过往记录；单笔偏小适合做批量小微或区域联营。"
+      },
+      {
+        name: "4. 区域代理/城市合伙人",
+        feature: "授予区县/城市独家发展权，由大加盟商开标杆店并管理下级门店",
+        brands: "几多全(城市合伙人)、茶饮/零食区域总代",
+        capex: "100万–500万+",
+        rating: "P1 大额匹配",
+        badge: "badge-p1",
+        risk: "极契合100–300万大额非标；单户集中度高，需穿透核查名下全部门店盈亏与隐性负债。"
+      },
+      {
+        name: "5. 内部员工/店长裂变",
+        feature: "直营体系资深店长/督导离职或合伙开加盟店，总部减免加盟费并扶持",
+        brands: "海底捞生态、老乡鸡、部分便利店与养车体系",
+        capex: "20万–100万",
+        rating: "P1 隐形宝藏",
+        badge: "badge-p1",
+        risk: "懂运营、存活率远高于社会小白，但个人缺抵押物银行不批，是非标高价值蓝海客群。"
+      },
+      {
+        name: "6. 传统松散单店特许",
+        feature: "收较高一次性加盟费，开业后督导弱、门店自行收银、部分自行采购",
+        brands: "区域中小餐饮、传统美容美发、教培、足浴",
+        capex: "20万–80万",
+        rating: "P2 谨慎",
+        badge: "badge-p2",
+        risk: "总部管控弱、数据割裂、无兜底，须完全按普通个体户非标逻辑重度线下尽调。"
+      },
+      {
+        name: "7. 伪加盟/“快招”收割",
+        feature: "蹭网红热点造牌、短视频疯狂投流，靠高额加盟费/溢价设备一次性割韭菜",
+        brands: "各类山寨网红奶茶小吃、假冒“金粒门”招商等",
+        capex: "10万–50万",
+        rating: "P3 绝对禁区",
+        badge: "badge-p3",
+        risk: "存活率常不足20%，高发群体维权、逃废债及招商中介串通的“AB贷”欺诈。"
+      }
+    ];
+
+    const sectorData = [
+      {
+        priority: "P0",
+        label: "P0 首选主攻",
+        name: "品牌便利店 & 社区硬折扣",
+        rateNum: 75,
+        rateText: "高连锁度（头部集中度持续抬升，硬折扣放量）",
+        ticket: "单店35–180万 / 多店100–300万",
+        reason: "资产最稳、上海总部极度扎堆（全家/罗森/盒马超盒算NB）；总部统收统支、刚需抗周期、存活率冠绝全行业，硬折扣大店完美落入100–300万非标区。",
+        strategy: "强推L2/L3总部合作：主攻多店资深加盟主扩店、超盒算NB新开店及罗森小站翻牌。"
+      },
+      {
+        priority: "P0",
+        label: "P0 首选主攻",
+        name: "小吃快餐 / 早餐熟食",
+        rateNum: 29,
+        rateText: "~29%（高于餐饮大盘25%，门店占连锁餐饮近半）",
+        ticket: "单店15–50万 / 多店50–200万",
+        reason: "抗周期压舱石 + 强供应链防作假！上海总部云集（锅圈、紫燕、巴比、吉祥馄饨、杨国福）；现金流D+1回笼快，靠总部订货单即可精准交叉验真。",
+        strategy: "重点切入存量盈利老店开2–5店、秋冬旺季备货周转及老店翻新。"
+      },
+      {
+        priority: "P0",
+        label: "P0 首选主攻",
+        name: "汽车后市场（快保/工场店）",
+        rateNum: 41,
+        rateText: "头部连锁加盟门店占比 ~41%（车龄>7.5年刚需）",
+        ticket: "单店30–80万 / 多店升级80–300万",
+        reason: "非标大额（100–300万）极佳标的！途虎总部在上海，线上引流+统一配件+统一收银数据闭环强；老店增设新能源“三电”工位与吞并夫妻厂带来持续CAPEX需求。",
+        strategy: "锚定途虎/天猫/京东养车存量盈利工场店扩店、新能源工位改造及配件周转。"
+      },
+      {
+        priority: "P1",
+        label: "P1 结构重仓",
+        name: "零售药店（大连锁体系内）",
+        rateNum: 57,
+        rateText: "~56%–57%（总量净减超2.7万家，深度洗牌整合）",
+        ticket: "翻牌30–80万 / 并购100–300万",
+        reason: "医保7号文+追溯码催生黄金结构窗口：单体被迫翻牌大连锁、头部加盟商抄底并购、合规慢病统筹账期垫资，且“三流合一”防作假能力全行业最强。",
+        strategy: "只做益丰/老百姓/大参林/国大体系内门店；严禁触碰边缘单体杂货药店。"
+      },
+      {
+        priority: "P1",
+        label: "P1 结构重仓",
+        name: "现制饮品（茶饮与咖啡）",
+        rateNum: 54,
+        rateText: "~54%（全餐饮大类第1名，高度成熟红海）",
+        ticket: "单店20–80万 / 多店80–300万",
+        reason: "霸王茶姬/沪上阿姨/挪瓦/皮爷Ora总部都在上海，数据最全获客最快；但行业内卷极重、单店生命周期缩短，小白新开荒违约风险高。",
+        strategy: "只做头部白名单品牌多店老加盟商(3–8店)、挪瓦轻资产店中店及幸运咖高线回师。"
+      },
+      {
+        priority: "P1",
+        label: "P1 点状突破",
+        name: "新型月付健身 & 24H自助娱乐",
+        rateNum: 15,
+        rateText: "传统健身渗透仅3.6%，月付/无人新模式高速替代",
+        ticket: "单店20–60万 / 多店80–250万",
+        reason: "上海健身预付费“三限”重创传统大店，乐刻月付制与小铁24H自助台球成最大赢家，收银100%走平台小程序极其透明，无大额预付暴雷隐患。",
+        strategy: "仅做白名单龙头（乐刻、小铁等），主攻带店翻牌与3店以上职业多店运营商。"
+      },
+      {
+        priority: "P2",
+        label: "P2 精选头部",
+        name: "火锅 & 西式快餐",
+        rateNum: 26,
+        rateText: "火锅 ~25.9%（持续走高）；西式快餐居餐饮Top3",
+        ticket: "单店50–250万 / 多店100–300万",
+        reason: "底料/冻品标准化强，2027海底捞红石榴副牌、九毛九山的山外面放量带来优质供给；但单店投入偏重，受客单下行影响较大。",
+        strategy: "优选轻量化小店副牌及自带物业/多店盘子的老餐饮人，严控租金占比≤15%。"
+      },
+      {
+        priority: "P2",
+        label: "P2 精选头部",
+        name: "烘焙甜点 & 宠物医疗服务",
+        rateNum: 40,
+        rateText: "烘焙居餐饮Top2；宠物服务医疗连锁份额 >40%",
+        ticket: "单店30–100万 / 多店80–250万",
+        reason: "烘焙正向“冷链配送+社区小店/茶咖复合(如裕莲茶楼)”转型；宠物经济破3100亿高增高复购，但宠物医院专业度高、烘焙短保损耗风险大。",
+        strategy: "烘焙紧盯短保损耗率与复购（慎做网红打卡店）；宠物优先切入连锁医疗设备融资。"
+      },
+      {
+        priority: "P2",
+        label: "P2 审慎收口",
+        name: "量贩零食 / 省钱超市",
+        rateNum: 90,
+        rateText: "超90%+高连锁化，门店破7万进入存量洗牌",
+        ticket: "单店35–70万 / 多店80–250万",
+        reason: "前两年扩张过猛导致单店GMV承压、回本拉长；2026–2027升级“省钱超市”或短保大店（几多全），生鲜/短保损耗考验显著上升。",
+        strategy: "停做空白区小白新店，仅服务鸣鸣很忙/好想来头部老加盟商的扩面积升级与周转。"
+      },
+      {
+        priority: "P2",
+        label: "P2 特定场景",
+        name: "酒店业（中档/轻改翻牌）",
+        rateNum: 42,
+        rateText: "客房连锁化率 41.8%（中档58.1% / 门店28.4%）",
+        ticket: "轻改/软装补位 100–300万",
+        reason: "华住/锦江/亚朵总部扎堆上海，单体酒店掀起“21天模块化翻牌潮”；但整店新建常超300万且回收期3–5年。",
+        strategy: "不做毛坯新建大酒店，切入老加盟商存量店局部翻新/软装升级/过桥周转(100–300万)。"
+      },
+      {
+        priority: "P3",
+        label: "P3 原则避让",
+        name: "传统中式正餐/传统美业/重资产健身",
+        rateNum: 12,
+        rateText: "<15%–20%，高度非标分散",
+        ticket: "不建议常规准入",
+        reason: "高度依赖厨师/技师且食材人工难验真；传统美业与重资产健身深陷上海单用途预付卡强监管与跑路高发区，极易引发群体逃废债。",
+        strategy: "列入常规禁区；仅对去厨师化/强央厨头部正餐转型加盟（和府/老乡鸡）做白名单特批。"
+      }
+    ];
+
+    const brandList = [
+      {
+        name: "盒马·超盒算NB",
+        sector: "社区硬折扣超市",
+        hq: "上海总部（首批开放沪杭嘉湖）",
+        mode: "2025底刚开放加盟 / 2027加速放量",
+        capex: "80万–180万",
+        credit: "100–300万（单店开业/双店扩张）",
+        note: "2027上海第一大黑马！500–800㎡自有品牌占60%，向700店狂飙；控自有资金≥40%并受托支付。",
+        tags: ["SH", "2027", "BIG"]
+      },
+      {
+        name: "全家 FamilyMart / 罗森 LAWSON",
+        sector: "品牌便利店",
+        hq: "上海（中国总部）",
+        mode: "特许 / 委托加盟 / 罗森小站翻牌",
+        capex: "标准35–65万；小站4–10万",
+        credit: "50–300万（2–8店资深加盟主）",
+        note: "顶级稳健底座资产，总部统收统支、毛利透明、违约率极低；含烟草证点位日销高20–35%。",
+        tags: ["SH", "BIG", "LIGHT"]
+      },
+      {
+        name: "途虎养车",
+        sector: "汽车后市场",
+        hq: "上海总部",
+        mode: "强中台工场店加盟",
+        capex: "30万–80万+",
+        credit: "80–300万（盈利店扩店/新能源改造）",
+        note: "线上引流+统一配件+统一收银强闭环；2026–2027老店增设新能源三电工位催生新一轮融资。",
+        tags: ["SH", "BIG"]
+      },
+      {
+        name: "乐刻运动",
+        sector: "互联网月付健身",
+        hq: "杭州总部 / 上海极高密度",
+        mode: "数智中台合伙人 / 托管 / 带店翻牌",
+        capex: "30万–60万",
+        credit: "30–50万单店 / 100–300万多店",
+        note: "极大受益上海预付费“三限”新规；收银100%走APP月付透明可验，重仓4–10店职业合伙人。",
+        tags: ["2027", "BIG", "LIGHT"]
+      },
+      {
+        name: "锅圈食汇 / 紫燕百味鸡",
+        sector: "食材与佐餐熟食",
+        hq: "上海总部",
+        mode: "强供应链绑定（锅圈0加盟费）",
+        capex: "15万–50万",
+        credit: "30–200万（老商扩店/旺季备货）",
+        note: "社区高频刚需、冷链日配易验真；锅圈秋冬火锅旺季备货资金需求极强，防飞货即可控风险。",
+        tags: ["SH"]
+      },
+      {
+        name: "巴比馒头 / 吉祥馄饨 / 杨国福",
+        sector: "中式早餐快餐",
+        hq: "上海总部",
+        mode: "强供应链社区小店",
+        capex: "10万–50万",
+        credit: "20–200万（老商开二店/多店）",
+        note: "抗消费降级能力极强，早餐快餐违约率处于餐饮最低梯队；底料/面点订货量与外卖实收极易核验。",
+        tags: ["SH"]
+      },
+      {
+        name: "霸王茶姬 / 沪上阿姨",
+        sector: "新式茶饮",
+        hq: "上海（全球/全国总部）",
+        mode: "强管控加盟 / GMV分成升级",
+        capex: "18万–80万+",
+        credit: "80–300万（2–5店盈利老加盟商）",
+        note: "头部品牌2026–2027转向GMV分成让利保单店盈利；严防高租金商场加密稀释，只做存量老商。",
+        tags: ["SH", "BIG"]
+      },
+      {
+        name: "挪瓦咖啡 NOWWA",
+        sector: "平价现磨咖啡",
+        hq: "上海总部",
+        mode: "独立店 + 轻资产店中店/联营",
+        capex: "独立20万；店中店3–5万",
+        credit: "30–150万（区域联营/多点设备铺设）",
+        note: "复用便利店/网吧/餐饮场地省房租人工，2026–2027轻资产扩张极快，适合批量设备与铺货金融。",
+        tags: ["SH", "2027", "LIGHT"]
+      },
+      {
+        name: "Ora Coffee（皮爷旗下）",
+        sector: "平价快取咖啡",
+        hq: "上海（皮氏咖啡操盘）",
+        mode: "测试打磨中 / 关注2027扩张",
+        capex: "预估25万–50万",
+        credit: "联营100–300万 或 上游供应链",
+        note: "尚未官宣全社会放开加盟；建议提前接触上海总部做“联营首批+设备工装冷链上游”双轨卡位。",
+        tags: ["SH", "2027"]
+      },
+      {
+        name: "国大药房 / 益丰 / 老百姓 / 大参林",
+        sector: "连锁药店",
+        hq: "国大上海总部 / 华东深耕",
+        mode: "统一配送 / 存量单体翻牌加盟",
+        capex: "翻牌15–50万 / 并购50–150万",
+        credit: "翻牌30–80万 / 并购100–300万",
+        note: "直接承接医保7号文洗牌红利（翻牌潮+抄底并购潮+医保账期垫资），追溯码+处方数据极难造假。",
+        tags: ["SH", "2027", "BIG", "LIGHT"]
+      },
+      {
+        name: "海底捞（红石榴计划副牌）",
+        sector: "火锅 / 轻量化餐饮副牌",
+        hq: "全国布局 / 华东重镇",
+        mode: "2026建中台 / 2027主副牌提速",
+        capex: "副牌100万–250万",
+        credit: "100–300万（首批副牌加盟商）",
+        note: "2027大排档火锅/寿司/烤肉等红石榴副牌进入规模化复制，优先切入老海底捞体系加盟商与店长裂变。",
+        tags: ["2027", "BIG"]
+      },
+      {
+        name: "和府捞面 / 山的山外面 / 老乡鸡",
+        sector: "直营转加盟中式餐饮",
+        hq: "和府上海/南通；老乡鸡深耕华东",
+        mode: "轻店型联营 / 审慎放开加盟",
+        capex: "40万–250万",
+        credit: "80–300万（老餐饮人/物业方）",
+        note: "重直营大牌集体放低身段开放加盟，资产门槛高；须严控商场租金占比（≤15%）。",
+        tags: ["SH", "2027", "BIG"]
+      },
+      {
+        name: "幸运咖 / 爷爷不泡茶 / 茉莉奶白 / 裕莲茶楼",
+        sector: "茶饮咖饮与中式点心",
+        hq: "全国 / 上海华东高势能加密",
+        mode: "回师高线商圈 / 复合大店升级",
+        capex: "15万–120万",
+        credit: "50–250万（多店老加盟商）",
+        note: "幸运咖2026–2027砸3亿补贴进攻高线S级商圈；爷爷不泡茶破3000店建仓；裕莲茶楼全时段高客单。",
+        tags: ["2027", "BIG"]
+      },
+      {
+        name: "小铁自助台球（及24H自助棋牌）",
+        sector: "24H无人自助娱乐",
+        hq: "全国破7000店 / 上海社区加密",
+        mode: "AI物联网零人工 / 复合空间",
+        capex: "20万–50万",
+        credit: "50–200万（3–8店职业运营商）",
+        note: "小程序100%线上扫码收银流水透明、切入二楼/地下室低租空间；放款前严查周边1公里竞品过密。",
+        tags: ["2027", "LIGHT"]
+      },
+      {
+        name: "几多全 / 好想来(省钱超市) / 好特卖",
+        sector: "短保零食与折扣零售",
+        hq: "好特卖上海总部 / 几多全落户荟聚",
+        mode: "城市合伙人 / 省钱超市升级",
+        capex: "35万–300万",
+        credit: "80–300万（仅限成熟大商升级）",
+        note: "行业进入洗牌与大店短保化考验期；停做小白空白新店，只服务有成熟兜底盘子的资深合伙人。",
+        tags: ["SH", "2027", "BIG"]
+      }
+    ];
+
+    const ecoPartners = [
+      {
+        name: "富友支付",
+        cat: "支付分账机构",
+        hq: "上海总部",
+        clients: "中大型餐饮/茶饮/零售/教培连锁加盟品牌（大量品牌方分账底层）",
+        assets: "全渠道聚合收单流水 + 持牌合规“富掌柜/分账系统” + 资金归集账户",
+        gap: "支付收单费率极度内卷（万分之几微利），自身缺少大额非标信贷牌照与线下尽调团队，急需金融增值提升大客户留存。",
+        approach: "对接【商户金融部 / 华东KA渠道部】：① 借其合规分账系统落地“品牌抽成+微贷按周自动划扣”；② 对分账大客户库做 **50–300 万** 非标扩店导流分润。",
+        priority: "P0 极高",
+        badge: "badge-p0",
+        tags: ["SH", "PAY"]
+      },
+      {
+        name: "收钱吧",
+        cat: "聚合支付与数字化",
+        hq: "上海总部",
+        clients: "极高密度覆盖全国及上海街边餐饮、便利店、小吃快餐、夫妻多店商户",
+        assets: "海量真实日流水（微信/支付宝/点单宝）、开店时长、笔单价分布、营业状态监控",
+        gap: "其自有合作线上小额贷多集中在 5–30 万标品，大量开 2–5 家店的成长型老加盟商额度不够或被线上规则误拒。",
+        approach: "对接【金融生态部 / 华东大客户部】：承接其线上模型拒掉或额度不足的 **50–300 万大额非标多店白名单**，按放款额给予渠道助贷服务费。",
+        priority: "P0 极高",
+        badge: "badge-p0",
+        tags: ["SH", "PAY"]
+      },
+      {
+        name: "银联商务 / 通联支付 / 汇付天下",
+        cat: "持牌支付与分账巨头",
+        hq: "上海总部（三大巨头扎堆）",
+        clients: "大型商业综合体、连锁超市/便利店（全家/罗森等）、连锁药房、品牌汽车后市场",
+        assets: "商超/商场POS全量刷卡与扫码流水、大商户分账清结算通道、企业级商户征信画像",
+        gap: "传统银联/通联系与大银行合作偏标准抵押/税贷，对加盟商“筹建期缺钱、新设多主体、无抵押”的非标痛点响应慢。",
+        approach: "对接【创新金融部 / 行业解决方案部（餐饮零售组）】：联合打造“商场联营账期垫资”与“品牌分账授信”，以技术服务费或联合运营切入。",
+        priority: "P0 极高",
+        badge: "badge-p0",
+        tags: ["SH", "PAY"]
+      },
+      {
+        name: "拉卡拉 / 移卡（乐刷）",
+        cat: "全国性第三方支付",
+        hq: "北京 / 深圳（华东重镇）",
+        clients: "全国下沉市场与一二线中小连锁餐饮、量贩零食、生活服务、零售门店",
+        assets: "全国跨区域聚合收单流水 + 商户分账SaaS + 下沉地推代理商网络",
+        gap: "旗下庞大的地推服务商（渠道代理）单靠分润流水越来越薄，极度渴望嫁接高佣金、高通过率的非标微贷产品变现。",
+        approach: "对接【华东分公司 / 金融科技事业部】：一边谈总对总流水白名单，一边切入其华东头部地推服务商团队做线下联合拓客。",
+        priority: "P1 高",
+        badge: "badge-p1",
+        tags: ["PAY"]
+      },
+      {
+        name: "美团收银（含屏芯）",
+        cat: "餐饮通用SaaS收银",
+        hq: "北京 / 上海大区重镇",
+        clients: "国内市占率最高的餐饮/茶饮/快餐连锁（从单店到千店级品牌全覆盖）",
+        assets: "堂食收银 + 美团外卖实收 + 大众点评团购核销 + 翻台率 + 门店停业预警",
+        gap: "美团生意贷主打纯线上标准化小额（通常5–30万秒批），**覆盖不了 50–300 万大额非标多店扩张、商场进场费与老店翻新需求**。",
+        approach: "对接【美团收银华东渠道商 / 美团金融开放平台】：打**错位互补牌**，专接美团小贷额度不够的优质多店老商（50–300万），并优先从美团收银华东核心代理商切入破冰。",
+        priority: "P0 极高",
+        badge: "badge-p0",
+        tags: ["SAAS"]
+      },
+      {
+        name: "客如云（阿里系）",
+        cat: "餐饮/零售/美业SaaS",
+        hq: "成都/杭州（上海华东重镇）",
+        clients: "中大型连锁正餐、火锅、茶饮、烘焙及美业品牌，总部管控属性强",
+        assets: "前厅后厨KDS、总部多级分账、供应链订货与会员储值数据",
+        gap: "阿里系网商银行偏重标准线上信用模型，对于线下新开大店重资产投入、多主体实控人穿透审批覆盖有限。",
+        approach: "对接【生态合作部 / 华东大区KA团队】：围绕其服务的中大型连锁品牌推出“老加盟商二店扩张贷”与“SaaS软硬件采购分期垫资”。",
+        priority: "P1 高",
+        badge: "badge-p1",
+        tags: ["SAAS"]
+      },
+      {
+        name: "哗啦啦",
+        cat: "大型连锁餐饮SaaS",
+        hq: "北京（华东大客户极多）",
+        clients: "百店以上中大型餐饮集团（火锅、正餐、快餐连锁市占极高）",
+        assets: "收银 + 供应链进销存 + 财务清结算全链路数据（高并发对账能力强）",
+        gap: "客户多为百店以上大品牌，单个加盟商扩店往往需 80–300 万，单靠系统自身难以满足大额非标资金需求。",
+        approach: "对接【供应链金融部 / 华东KA】：借助其总部供应链订货数据，面向头部餐饮老加盟商做“定向食材采购贷”与“多店扩张授信”。",
+        priority: "P1 高",
+        badge: "badge-p1",
+        tags: ["SAAS"]
+      },
+      {
+        name: "海鼎信息（HEADING）",
+        cat: "零售/便利店/商业体ERP",
+        hq: "上海总部",
+        clients: "便利店与商业地产绝对龙头（深度服务罗森、全家、美宜佳、零食连锁及各大商场）",
+        assets: "便利店/零售进销存、总部配送订货、商业体租户销售扣点与租约数据",
+        gap: "纯软件技术服务商，无自有金融牌照，客户均为最稳健的便利店与优质商业体品牌，金融变现尚未充分挖掘。",
+        approach: "对接【战略生态部 / 便利店与商业体事业部】：**上海本土宝藏渠道！** 联合推动便利店资深多店加盟主及硬折扣大店白名单推荐合作。",
+        priority: "P0 极高",
+        badge: "badge-p0",
+        tags: ["SH", "SAAS"]
+      },
+      {
+        name: "银豹（PosPal）/ 科脉 / 思迅",
+        cat: "多业态零售餐饮SaaS",
+        hq: "厦门 / 深圳（上海有分支）",
+        clients: "量贩零食、社区生鲜、烘焙甜点、母婴、平价茶咖及多业态中小连锁",
+        assets: "门店POS销售、SKU库存周转、会员充值与跨店调拨数据",
+        gap: "软件客单价低、续费内卷，急需通过叠加合规金融服务为代理商和总部创造第二利润曲线。",
+        approach: "对接【开放平台 / 华东区域代理商】：优先绑定其上海及长三角头部装机服务商，在商户新店装机/老店扩店升级时前置获客。",
+        priority: "P1 高",
+        badge: "badge-p1",
+        tags: ["SAAS"]
+      },
+      {
+        name: "有赞 / 微盟",
+        cat: "私域电商与连锁SaaS",
+        hq: "微盟（上海总部）/ 有赞（杭州）",
+        clients: "注重小程序点单、社群复购的新零售、烘焙、美业、品牌连锁门店",
+        assets: "小程序私域GMV、会员复购率、次卡核销率、私域客单价（反映真实品牌生命力）",
+        gap: "SaaS增速放缓，迫切需要为付费连锁客户提供“开店/备货金融工具”以降低商家流失率。",
+        approach: "对接【微盟上海总部生态合作部】：针对其连锁智慧零售付费商户，提供基于小程序复购数据的“私域优质商户扩店贷”。",
+        priority: "P2 中",
+        badge: "badge-p2",
+        tags: ["SH", "SAAS"]
+      },
+      {
+        name: "药店垂直ERP（千方百剂 / 海典 / 时空智友 / 英克）",
+        cat: "医药强合规垂直ERP",
+        hq: "成都 / 长沙 / 郑州等（全国覆盖）",
+        clients: "大中型连锁药店、区域连锁加盟店及急需合规改造的社区单体药店",
+        assets: "GSP进销存、**20位药品追溯码扫码记录**、电子处方流转、医保个账/统筹刷卡明细",
+        gap: "医保7号文+追溯码倒逼大批单体药店升级系统或翻牌大连锁，软件商面临客户没钱付升级改造费、自身又无金融变现通道的痛点。",
+        approach: "对接【商务生态部 / 华东实施服务商】：联合推出**“医保7号文合规翻牌升级贷（30–80万）”**，ERP提供三流合一验真，我方包揽改造费+首批合规铺货款！",
+        priority: "P0 极高",
+        badge: "badge-p0",
+        tags: ["ERP"]
+      },
+      {
+        name: "汽后垂直SaaS（F6汽车科技 / 车店无忧）",
+        cat: "汽车后市场垂直SaaS",
+        hq: "南京（华东）/ 深圳",
+        clients: "途虎生态外大量中大型连锁快保店、汽修工场、洗美连锁及区域汽配联盟",
+        assets: "每日进厂台次、工单客单价、维保项目结构、配件采购与库存周转",
+        gap: "汽修店重资产、缺抵押，增设新能源“三电”检测举升设备动辄需 30–100 万，银行看不懂汽修工单数据。",
+        approach: "对接【生态合作部 / 供应链金融组】：以F6工单台次数据做风控底座，切入“汽修厂翻牌连锁/增设新能源工位设备贷（50–200万）”。",
+        priority: "P1 高",
+        badge: "badge-p1",
+        tags: ["ERP"]
+      },
+      {
+        name: "健身美业SaaS（三体云动 / 青橙科技 / 博卡）",
+        cat: "运动健康与美业SaaS",
+        hq: "上海总部（三体云动）/ 北京",
+        clients: "连锁健身房、普拉提/瑜伽馆、24H自助健身工作室及中高端连锁美业",
+        assets: "会员月卡续费率、消课率、私教履约率、预收款负债余额（关键排雷指标！）",
+        gap: "上海“三限”新规下，传统大店现金流枯竭，转型月付制/小工作室的优质店主急需轻资产改造资金。",
+        approach: "对接【三体云动上海总部生态部】：**严控只筛选“月付制/低预收款负债、高消课率”白名单门店**，避开高预付风险馆，做轻量化扩店贷。",
+        priority: "P2 中（严筛）",
+        badge: "badge-p2",
+        tags: ["SH", "ERP"]
+      },
+      {
+        name: "快驴进货（美团系）/ 美菜",
+        cat: "餐饮B2B食材供应链",
+        hq: "北京（上海华东仓极密）",
+        clients: "海量中小连锁餐饮、快餐、小吃、团餐加盟门店",
+        assets: "高频生鲜/米面粮油/冻品采购频次、月度采购稳定性（比POS更难造假！）",
+        gap: "餐饮门店旺季备货资金紧，平台为控坏账对中小商户多要求现结或极短账期，限制了平台GMV放量。",
+        approach: "对接【华东供应链金融/大客户部】：围绕连续采购≥6个月的稳定餐饮多店老板，推出“定向食材采购周转额度”，资金直付供应链平台。",
+        priority: "P1 高",
+        badge: "badge-p1",
+        tags: ["SCM"]
+      },
+      {
+        name: "蜀海供应链 / 华鼎冷链 / 九曳供应链",
+        cat: "央厨与冷链日配物流",
+        hq: "九曳（上海总部）/ 蜀海华东重镇",
+        clients: "连锁火锅、卤味、冻品食材、短保新鲜零食（如几多全类）、中式快餐品牌",
+        assets: "真实冷链配送频次、核心底料/半成品消耗量（可精准倒推门店真实营业额与是否飞货！）",
+        gap: "冷链服务商经常遭遇连锁客户或区域代理商拖欠物流费/代采货款，垫资压力重。",
+        approach: "对接【九曳上海总部 / 华鼎华东大区】：切入品牌方与区域总代的“冷链运费/食材代采账期垫资”，并借配送数据做贷后反飞货预警。",
+        priority: "P1 高",
+        badge: "badge-p1",
+        tags: ["SH", "SCM"]
+      },
+      {
+        name: "医药B2B（药师帮 / 国药控股 / 上海医药）",
+        cat: "医药商业流通与B2B",
+        hq: "国药控股★ / 上海医药★（上海总部）",
+        clients: "全国及上海/华东绝大多数连锁药房、加盟药店与诊所",
+        assets: "合规药品电子发票、高频采购流水、下游门店回款信用记录与医保资质",
+        gap: "医保7号文后中小药店现金流承压，商业公司不敢轻易放长账期，急需外部合规微贷承接下游药店采购融资以保出货量。",
+        approach: "对接【国控/上药华东零售事业部、药师帮金融部】：推**“定向药品采购白条/医保回款账期垫资（50–200万）”**，受托支付直达商业公司对公户。",
+        priority: "P0 极高",
+        badge: "badge-p0",
+        tags: ["SH", "SCM"]
+      },
+      {
+        name: "商用设备商 & 连锁SI指定工装总包",
+        cat: "前置设备与装修服务",
+        hq: "上海及长三角密集分布",
+        clients: "所有新开店/扩店/重装翻新的茶咖、烘焙、便利店、短保零食、健身及汽修加盟商",
+        assets: "**最早获知开店情报（比POS早2–3个月）** + 真实工程报价单/设备采购清单",
+        gap: "加盟商筹建期资金最紧，普遍拖欠 **30%–50% 的工程尾款或设备分期款**，工装与设备商（咖博士、海容冷链、舒华等）垫资痛苦不堪。",
+        approach: "对接【华东大区销售总监 / 连锁SI工程老板】：**转化率最高的前置获客打法！** 我方受托支付直接结清设备/工程款帮其实现“现款现货、零坏账”，对方主动把优质老商转介给我们。",
+        priority: "P0 极高",
+        badge: "badge-p0",
+        tags: ["SH", "PRE"]
+      },
+      {
+        name: "SFE上海国际加盟展 / 铺专家 / 商业体商管",
+        cat: "展会、选址与商业地产",
+        hq: "上海总部 / 核心商圈",
+        clients: "精准带资意向加盟商、品牌招商总监人脉、百联/万象/荟聚等商场拓店商户",
+        assets: "一线带资客户线索、铺位转让与商场进场费实情、品牌招商活跃度风向",
+        gap: "选址中介与商管常因客户“差20–50万转让费/押三付一”导致签约黄单、拿不到佣金。",
+        approach: "对接【展会主办方 / 头部选址中介 / 商管招商经理】：嵌入“白名单品牌开店预授信评估”；**铁律：严防中介推劣质快招项目，只放款给我方白名单内品牌！**",
+        priority: "P1 高（严控）",
+        badge: "badge-p1",
+        tags: ["SH", "PRE"]
+      }
+    ];
+
+    const lifecycleStages = [
+      {
+        id: "T0",
+        title: "T0 筹建期",
+        sub: "开业前 0–2 个月",
+        badge: "badge-p3",
+        tag: "风险最高 · 纯失血",
+        cashflow: "大额集中 CAPEX 失血：上海商铺押三付一、高额转让费/商场进场费、加盟费、保证金、SI装修、冷链/商用设备、首批铺货，营业收入为 0。",
+        risk: "极易出现预算超支（实际装修比预估高30%）或消防/环保审批卡壳导致未开业先断链。",
+        product: "严控借款人自有资金实缴 ≥40%–50%；仅限强管控白名单品牌或老加盟商；100%受托支付给品牌方/指定工装设备商，且须待工程选址过审后放款。"
+      },
+      {
+        id: "T1",
+        title: "T1 爬坡期",
+        sub: "开业第 1–6 个月",
+        badge: "badge-p2",
+        tag: "现金流最脆弱",
+        cashflow: "开业营销补贴与抖音/美团推广投流费用高、老客复购尚未稳定；若入驻上海大型购物中心采用联营扣点（T+15至T+45结算），前2个月几乎无现金回流。",
+        risk: "若采用银行传统等额本息按月立刻还本，极易在开业第2–4个月被月供压垮资金链。",
+        product: "非标核心杀手锏：给予 1–3 个月宽限期（只还息不还本）或前低后高阶梯还款，精准护航门店度过爬坡生死线。"
+      },
+      {
+        id: "T2",
+        title: "T2 成熟回本期",
+        sub: "开业第 6–24 个月",
+        badge: "badge-p1",
+        tag: "最佳验证与锁客窗",
+        cashflow: "客流与外卖复购趋稳，毛利率与损耗率定型，进入持续正向现金流积累与收回初始投资阶段。",
+        risk: "警惕同品牌周边加密分流，以及淡旺季波动（火锅冬季旺/夏季淡，茶饮夏季旺/冬季淡）。",
+        product: "最佳切入扩额窗口：调取近12个月真实POS、外卖实收提现单、总部原料订货单与电费单，给予老店淡旺季弹性备货循环额度（50–150万）。"
+      },
+      {
+        id: "T3",
+        title: "T3 裂变扩张/翻新期",
+        sub: "稳定经营 18 个月+",
+        badge: "badge-p0",
+        tag: "主力赚钱仓 100–300万",
+        cashflow: "盈利老加盟商萌生“开第2–5店”或趁行业洗牌抄底并购（如药店7号文并购），或临近3年品牌4.0形象重装升级周期，但自有资金压在多店流转与货款中。",
+        risk: "严防盲目激进加杠杆、跨行乱投资或新店亏损拖垮老店（监控资金池“拆东墙补西墙”）。",
+        product: "A类黄金主力仓：多主体合并穿透授信 100–300 万（期限24–36月），要求存量盈利老店月净利覆盖总负债月供 ≥1.5 倍。"
+      }
+    ];
+
+    const contractChecks = [
+      { title: "1. 期限倒挂核查", desc: "加盟合同与商铺租约剩余期限须长于我方贷款到期日至少 3–6 个月。" },
+      { title: "2. 签约主体一致性", desc: "核验特许签约方、营业执照、收单主体与借款人一致，防壳公司/背债人，实控人连带担保。" },
+      { title: "3. 保证金扣罚与顺位", desc: "核查总部是否可随意没收保证金或优先抵扣货款；L3合作争取锁定退还保证金指定回款户。" },
+      { title: "4. 资金清结算控制权", desc: "若总部统收统支，须核查总部财务稳健度严防“二清”暴雷；优先选持牌机构合规分账品牌。" },
+      { title: "5. 区域保护真实性", desc: "排查“总部有权视市场动态加密”霸王条款；无刚性保护距离的须做20%–30%营收稀释压测。" },
+      { title: "6. 单方解约与“飞货”罚则", desc: "一旦触发单方解约门店瞬间失血；贷后须定期比对总部采购量与POS营收，提前预警飞货。" },
+      { title: "7. 重装翻新强制义务", desc: "确认每2–3年形象升级是否强制自费重装，提前预留CAPEX空间或转化为“翻新贷”商机。" },
+      { title: "8. 内部转店与资产处置", desc: "核查亏损时是否允许体系内转让及过户费标准；有活跃内部老商接盘池的品牌回收率极高。" },
+      { title: "9. 区域代理KPI对赌条款", desc: "城市合伙人/总代若签有硬性开店数或采购额对赌，须核查过往履约率与自有资产兜底。" },
+      { title: "10. 隐性抽成与冷链运费", desc: "测算真实净利时须扣除总部营销摊派、偏远冷链运费、外卖综合扣点及短保损耗率。" }
+    ];
+
+    function renderModels() {
+      document.getElementById("models-tbody").innerHTML = franchiseModels.map(m => `
+        <tr>
+          <td class="font-semi nowrap">${m.name}</td>
+          <td class="text-muted">${m.feature}</td>
+          <td>${m.brands}</td>
+          <td class="font-mono nowrap">${m.capex}</td>
+          <td class="nowrap"><span class="badge ${m.badge}">${m.rating}</span></td>
+          <td class="text-muted">${m.risk}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderSectors(filter = "ALL") {
+      const filtered = filter === "ALL" ? sectorData : sectorData.filter(s => s.priority === filter);
+      const badgeMap = { P0: "badge-p0", P1: "badge-p1", P2: "badge-p2", P3: "badge-p3" };
+      const barColorMap = {
+        P0: "var(--success, #16a34a)",
+        P1: "var(--primary, #2563eb)",
+        P2: "var(--warning, #d97706)",
+        P3: "var(--error, #dc2626)"
+      };
+
+      document.getElementById("chain-rate-bars").innerHTML = filtered.map(s => `
+        <div class="bar-row">
+          <div class="bar-label" title="${s.name}">${s.name}</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${s.rateNum}%; background-color:${barColorMap[s.priority]};"></div>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge font-mono ${badgeMap[s.priority]}">${s.priority} · ${s.rateNum}%</span>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("sector-cards").innerHTML = filtered.map(s => `
+        <div class="sub-card stack-sm">
+          <div class="flex-between" style="align-items:flex-start;">
+            <div>
+              <div class="font-bold text-sm">${s.name}</div>
+              <div class="text-xs text-muted" style="margin-top:2px;">连锁化参考：${s.rateText}</div>
+            </div>
+            <span class="badge ${badgeMap[s.priority]}">${s.label}</span>
+          </div>
+          <div class="text-xs font-mono text-primary">典型单户需求：${s.ticket}</div>
+          <div class="text-xs text-muted"><strong>评级理由</strong>：${s.reason}</div>
+          <div class="divider-top text-xs"><strong>主打策略</strong>：${s.strategy}</div>
+        </div>
+      `).join("");
+    }
+
+    let currentBrandFilter = "ALL";
+    let currentBrandQuery = "";
+    function renderBrands() {
+      const q = currentBrandQuery.trim().toLowerCase();
+      const filtered = brandList.filter(b => {
+        const matchTag = currentBrandFilter === "ALL" || b.tags.includes(currentBrandFilter);
+        const hay = `${b.name} ${b.sector} ${b.hq} ${b.mode} ${b.credit} ${b.note}`.toLowerCase();
+        return matchTag && (!q || hay.includes(q));
+      });
+      const tbody = document.getElementById("brands-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:28px;" class="text-muted">未找到匹配品牌，请清空筛选词重试</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(b => `
+        <tr>
+          <td>
+            <div class="font-bold">${b.name}</div>
+            <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;" class="text-xs text-muted">
+              <span>${b.sector}</span>
+              ${b.tags.includes("SH") ? '<span class="badge badge-p1" style="padding:0 5px;">上海</span>' : ''}
+              ${b.tags.includes("2027") ? '<span class="badge badge-p0" style="padding:0 5px;">2027</span>' : ''}
+            </div>
+          </td>
+          <td>${b.hq}</td>
+          <td class="text-muted">${b.mode}</td>
+          <td class="font-mono nowrap">${b.capex}</td>
+          <td class="font-semi text-primary">${b.credit}</td>
+          <td class="text-muted">${b.note}</td>
+        </tr>
+      `).join("");
+    }
+
+    let currentEcoFilter = "ALL";
+    let currentEcoQuery = "";
+    function renderEcoPartners() {
+      const q = currentEcoQuery.trim().toLowerCase();
+      const filtered = ecoPartners.filter(p => {
+        const matchTag = currentEcoFilter === "ALL" || p.tags.includes(currentEcoFilter);
+        const hay = `${p.name} ${p.cat} ${p.hq} ${p.clients} ${p.assets} ${p.gap} ${p.approach}`.toLowerCase();
+        return matchTag && (!q || hay.includes(q));
+      });
+      const tbody = document.getElementById("eco-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:28px;" class="text-muted">未找到匹配生态合作方，请清空筛选词重试</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(p => `
+        <tr>
+          <td>
+            <div class="font-bold">${p.name}</div>
+            <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;" class="text-xs text-muted">
+              <span>${p.cat}</span>
+              ${p.tags.includes("SH") ? '<span class="badge badge-p1" style="padding:0 5px;">★上海</span>' : ''}
+            </div>
+            <div class="text-xs text-muted" style="margin-top:2px;">${p.hq}</div>
+          </td>
+          <td>${fmt(p.clients)}</td>
+          <td class="text-muted">${fmt(p.assets)}</td>
+          <td class="text-muted">${fmt(p.gap)}</td>
+          <td>${fmt(p.approach)}</td>
+          <td class="nowrap"><span class="badge ${p.badge}">${p.priority}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    let activeLifecycle = "T3";
+    function renderLifecycle() {
+      document.getElementById("lifecycle-tabs").innerHTML = lifecycleStages.map(st => `
+        <button class="stage-btn ${st.id === activeLifecycle ? 'active' : ''}" onclick="selectLifecycle('${st.id}')">
+          <div class="flex-between">
+            <span class="font-bold text-xs">${st.title}</span>
+            <span class="badge ${st.badge}" style="padding:1px 6px;">${st.id}</span>
+          </div>
+          <div class="text-xs text-muted" style="margin-top:4px;">${st.sub}</div>
+          <div class="text-xs font-semi" style="margin-top:4px;">${st.tag}</div>
+        </button>
+      `).join("");
+
+      const cur = lifecycleStages.find(s => s.id === activeLifecycle);
+      document.getElementById("lifecycle-detail").innerHTML = `
+        <div class="flex-between" style="padding-bottom:10px; border-bottom:1px solid var(--card-border, #e2e8f0);">
+          <div class="font-bold text-sm">${cur.title}（${cur.sub}）</div>
+          <span class="badge ${cur.badge}">${cur.tag}</span>
+        </div>
+        <div class="grid grid-3 text-xs" style="margin-top:10px;">
+          <div><div class="font-semi text-muted" style="margin-bottom:4px;">现金流特征</div><div>${cur.cashflow}</div></div>
+          <div><div class="font-semi text-error" style="margin-bottom:4px;">核心违约风险</div><div>${cur.risk}</div></div>
+          <div><div class="font-semi text-primary" style="margin-bottom:4px;">微贷非标打法</div><div>${cur.product}</div></div>
+        </div>
+      `;
+    }
+    window.selectLifecycle = function(id) {
+      activeLifecycle = id;
+      renderLifecycle();
+    };
+
+    const checkedState = new Array(contractChecks.length).fill(false);
+    function renderChecklist() {
+      document.getElementById("contract-checklist").innerHTML = contractChecks.map((item, idx) => `
+        <label class="check-item ${checkedState[idx] ? 'checked' : ''}">
+          <input type="checkbox" ${checkedState[idx] ? 'checked' : ''} onchange="toggleCheck(${idx})" />
+          <div>
+            <div class="font-bold ${checkedState[idx] ? 'line-through' : ''}">${item.title}</div>
+            <div class="text-muted" style="margin-top:2px;">${item.desc}</div>
+          </div>
+        </label>
+      `).join("");
+      const count = checkedState.filter(Boolean).length;
+      document.getElementById("checklist-progress").textContent = `已核验 ${count} / ${contractChecks.length}`;
+      document.getElementById("checklist-bar").style.width = `${(count / contractChecks.length) * 100}%`;
+    }
+    window.toggleCheck = function(idx) {
+      checkedState[idx] = !checkedState[idx];
+      renderChecklist();
+    };
+    window.resetChecklist = function() {
+      checkedState.fill(false);
+      renderChecklist();
+    };
+
+    // Navigation & Print All
+    let isPrintAll = false;
+    let activeTab = "overview";
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      isPrintAll = false;
+      document.getElementById("btn-print-all").textContent = "展开全篇阅读";
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("tab-" + tabId).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+    }
+
+    window.togglePrintAll = function() {
+      isPrintAll = !isPrintAll;
+      const btn = document.getElementById("btn-print-all");
+      if (isPrintAll) {
+        btn.textContent = "恢复分栏视图";
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("hidden"));
+      } else {
+        switchTab(activeTab);
+      }
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("#sector-filters .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#sector-filters .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderSectors(btn.dataset.filter);
+      });
+    });
+
+    document.querySelectorAll("#brand-filters .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#brand-filters .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentBrandFilter = btn.dataset.bfilter;
+        renderBrands();
+      });
+    });
+    document.getElementById("brand-search").addEventListener("input", (e) => {
+      currentBrandQuery = e.target.value;
+      renderBrands();
+    });
+
+    document.querySelectorAll("#eco-filters .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#eco-filters .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentEcoFilter = btn.dataset.efilter;
+        renderEcoPartners();
+      });
+    });
+    document.getElementById("eco-search").addEventListener("input", (e) => {
+      currentEcoQuery = e.target.value;
+      renderEcoPartners();
+    });
+
+    // Init
+    renderModels();
+    renderSectors("ALL");
+    renderBrands();
+    renderEcoPartners();
+    renderLifecycle();
+    renderChecklist();
+  </script>
+</body>
+</html>
